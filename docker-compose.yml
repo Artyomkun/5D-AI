@@ -3,7 +3,7 @@ services:
   ai-app:
     build: 
       context: .
-      dockerfile: Dockerfile.ai
+      dockerfile: Dockerfile
     volumes:
       - .:/app
     working_dir: /app
@@ -13,7 +13,6 @@ services:
     networks:
       - ml-network
     environment:
-      - PYTHONPATH=/app
       - POSTGRES_URL=postgres://admin:password@postgres:5432/ml_platform
 
   kotlin-api:
@@ -25,20 +24,6 @@ services:
     working_dir: /app
     ports:
       - "8080:8080"
-    command: sleep infinity
-    networks:
-      - ml-network
-    environment:
-      - POSTGRES_URL=postgres://admin:password@postgres:5432/ml_platform
-
-  python-ml:
-    image: python:3.13-slim 
-    container_name: python-ml-service
-    volumes:
-      - ./python-ml:/app
-    working_dir: /app
-    ports:
-      - "8000:8000"
     command: sleep infinity
     networks:
       - ml-network
