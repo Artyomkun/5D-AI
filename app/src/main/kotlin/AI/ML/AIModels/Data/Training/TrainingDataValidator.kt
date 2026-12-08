@@ -1,8 +1,8 @@
 package AI.ML.AIModels.Data.Training
 
-import ai.utils.AnalysisSection
-import ai.utils.DataSection
-import ai.utils.Heading
+import AI.Utils.AnalysisSection
+import AI.Utils.DataSection
+import AI.Utils.Heading
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KLogger

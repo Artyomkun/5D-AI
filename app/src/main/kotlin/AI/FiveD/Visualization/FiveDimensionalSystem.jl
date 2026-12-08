@@ -1,7 +1,9 @@
-﻿module FiveDimensionalSystem
+module FiveDimensionalSystem
 
 using LinearAlgebra
-import .NeuralModels: Neural5D
+import Main.NeuralModels: Neural5D
+
+export autoDiscoverAndInitialize
 
 function project_to_5d(position::Vector{Float64}, time::Float64, probability::Float64)::Vector{Float64}
     length(position) == 5 || throw(ArgumentError("Position must have exactly 5 dimensions"))

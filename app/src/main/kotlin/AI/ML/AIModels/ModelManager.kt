@@ -24,10 +24,7 @@ class TextAnalysisUtils {
     )
 
     fun extractKeywords(text: String): List<String> {
-        return text.split("\\s+".toRegex())
-            .filter { it.length > 3 }
-            .take(10)
-            .distinct()
+        return text.split("\\s+".toRegex()).filter { it.length > 3 }.take(10).distinct()
     }
 }
 
@@ -171,33 +168,34 @@ class ModelManager(val dataDir: String = "ai_data") {
         File("$dataDir/processed_data.json").takeIf { it.exists() }?.delete()
     }
 
-    /** Возвращает все зарегистрированные ML-модели */
-    fun getAllModels(): Map<String, Any> {
-        return ModelFactory.create("sentiment_model")?.let { 
-            mapOf(
-                "sentiment_model" to it,
-                "spam_model" to ModelFactory.create("spam_model")!!,
-                "language_model" to ModelFactory.create("language_model")!!,
-                "content_analyzer" to ModelFactory.create("content_analyzer")!!,
-                "topic_model" to ModelFactory.create("topic_model")!!,
-                "intent_model" to ModelFactory.create("intent_model")!!,
-                "math_model" to ModelFactory.create("math_model")!!,
-                "physics_model" to ModelFactory.create("physics_model")!!,
-                "biology_model" to ModelFactory.create("biology_model")!!,
-                "chemistry_model" to ModelFactory.create("chemistry_model")!!,
-                "sub_model" to ModelFactory.create("sub_model")!!,
-            )
-        } ?: emptyMap()
+    fun getAllModels(): Map<String, MLModel> {
+        return ModelFactory.factories.keys.associateWith { name ->
+            ModelFactory.create(name) ?: error("Model $name not registered")
+        }
     }
 
-    /** Инициализировать всю систему моделей */
+    fun getExpertsByCategory(): Map<String, List<MLModel>> {
+        val categoryMap = mapOf(
+            "sentiment" to listOf("sentiment_model", "content_analyzer"),
+            "spam" to listOf("spam_model"),
+            "language" to listOf("language_model"),
+            "topic" to listOf("topic_model"),
+            "intent" to listOf("intent_model"),
+            "math" to listOf("math_model"),
+            "physics" to listOf("physics_model"),
+            "biology" to listOf("biology_model"),
+            "chemistry" to listOf("chemistry_model"),
+        )
+        return categoryMap.mapValues { (_, modelNames) ->
+            modelNames.mapNotNull { name -> ModelFactory.create(name) }
+        }
+    }
+
     fun initializeFullSystem(): Map<String, Any> {
         val models = getAllModels()
         models.values.forEach { model ->
-            if (model is MLModel) {
-                if (model.layers.isEmpty()) {
-                    model.initLayers(32, 16, 1)
-                }
+            if (model.layers.isEmpty()) {
+                model.initLayers(32, 16, 1)
             }
         }
         return mapOf("initialized" to true, "models" to models.keys)

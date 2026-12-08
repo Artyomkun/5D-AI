@@ -1,4 +1,4 @@
-﻿module AnalysisModels
+module AnalysisModels
 
 using Dates
 

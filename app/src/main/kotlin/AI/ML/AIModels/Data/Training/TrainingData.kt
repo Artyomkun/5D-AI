@@ -1,7 +1,7 @@
 package AI.ML.AIModels.Data.Training
 
-import ai.utils.AnalysisSection
-import ai.utils.DataSection
+import AI.Utils.AnalysisSection
+import AI.Utils.DataSection
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable

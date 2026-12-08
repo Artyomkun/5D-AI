@@ -1,6 +1,7 @@
-package ai.utils
+package AI.Utils
 
 import AI.Core.UniversalAIApp
+import AI.ML.MLService
 import io.modelcontextprotocol.json.McpJsonDefaults
 import io.modelcontextprotocol.server.McpServer as SdkMcpServer
 import io.modelcontextprotocol.server.McpServerFeatures.SyncPromptSpecification
@@ -86,7 +87,7 @@ class McpServer private constructor(
     private fun runServer() {
         val transport = StdioServerTransportProvider(McpJsonDefaults.getMapper())
 
-        val sdkServer = SdkMcpServer.sync(transport)
+        SdkMcpServer.sync(transport)
             .serverInfo(config.name, config.version)
             .instructions(config.instructions)
             .capabilities(
@@ -104,6 +105,9 @@ class McpServer private constructor(
             }
             .toolCall(buildSystemInfoTool()) { _: McpSyncServerExchange, _: CallToolRequest ->
                 handleSystemInfo()
+            }
+            .toolCall(buildAnalyzeTool()) { _: McpSyncServerExchange, request: CallToolRequest ->
+                handleAnalyze(request)
             }
             .resources(
                 listOf(
@@ -246,20 +250,44 @@ class McpServer private constructor(
     private fun handleSystemInfo(): CallToolResult {
         return try {
             val info = ai.getSystemInfo()
-            CallToolResult.builder()
-                .content(listOf(TextContent.builder(info.toString()).build()))
-                .structuredContent(info)
-                .isError(false)
-                .build()
+            CallToolResult.builder().content(listOf(TextContent.builder(info.toString()).build())).structuredContent(info).isError(false).build()
         } catch (e: Exception) {
             logger.error("System info tool error", e)
-            CallToolResult.builder()
-                .content(listOf(TextContent.builder("Ошибка получения системной информации: ${e.message}").build()))
-                .isError(true)
-                .build()
+            CallToolResult.builder().content(listOf(TextContent.builder("Ошибка получения системной информации: ${e.message}").build())).isError(true).build()
         }
     }
 
+
+    private fun buildAnalyzeTool(): McpSchema.Tool =
+        McpSchema.Tool.builder(
+            "analyze",
+            mapOf(
+                "type" to "object",
+                "properties" to mapOf(
+                    "text" to mapOf(
+                        "type" to "string",
+                        "description" to "Текст для ML-анализа"
+                    )
+                ),
+                "required" to listOf("text")
+            )
+        )
+        .title("ML-анализ текста")
+        .description("Анализировать текст через MLService (sentiment, spam, язык, контент)")
+        .build()
+
+    private fun handleAnalyze(request: CallToolRequest): CallToolResult {
+        return try {
+            val text = request.arguments["text"]?.toString() ?: throw IllegalArgumentException("Поле 'text' обязательно")
+            val mlService = MLService()
+            val analysis = mlService.analyzeText(text)
+
+            CallToolResult.builder().content(listOf(TextContent.builder(analysis.toString()).build())).structuredContent(mapOf("analysis" to analysis, "timestamp" to System.currentTimeMillis(), "tool" to "analyze")).isError(false).build()
+        } catch (e: Exception) {
+            logger.error("Analyze tool error", e)
+            CallToolResult.builder().content(listOf(TextContent.builder("Ошибка ML-анализа: ${e.message}").build())).isError(true).build()
+        }
+    }
     private fun seedKnowledgeBase() {
         knowledgeBase["welcome"] = "Добро пожаловать в Universal AI. Доступные инструменты: chat, learn, system_info."
         knowledgeBase["mcp"] = "MCP (Model Context Protocol) — стандарт для подключения ИИ к инструментам и данным."

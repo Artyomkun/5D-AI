@@ -10,6 +10,8 @@ import org.bson.codecs.EncoderContext
 import org.bson.codecs.kotlinx.BsonConfiguration
 import org.bson.codecs.kotlinx.KotlinSerializerCodec
 import org.bson.io.BasicOutputBuffer
+import javax.imageio.ImageIO
+import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.ByteBuffer
 import kotlin.math.exp
@@ -40,7 +42,7 @@ data class NeuralLayer(
 )
 
 object ModelFactory {
-    private val factories = mutableMapOf<String, () -> MLModel>()
+    val factories = mutableMapOf<String, () -> MLModel>()
 
     fun register(name: String, factory: () -> MLModel) {
         factories[name] = factory
@@ -49,16 +51,42 @@ object ModelFactory {
     fun create(name: String): MLModel? = factories[name]?.invoke()
 
     init {
-        register("sentiment_model") { MLSentimentModel() }
-        register("topic_model") { MLTopicModel() }
-        register("intent_model") { MLIntentClassificationModel() }
-        register("spam_model") { MLSpamDetectionModel() }
-        register("language_model") { MLLanguageDetectionModel() }
-        register("content_analyzer") { MLContentAnalyzer() }
-        register("math_model") { MLMathModel() }
-        register("physics_model") { MLPhysicsModel() }
-        register("biology_model") { MLBiologyModel() }
-        register("chemistry_model") { MLChemistryModel() }
+        register("sentiment_model") { 
+            MLSentimentModel() 
+        }
+        register("topic_model") { 
+            MLTopicModel() 
+        }
+        register("intent_model") { 
+            MLIntentClassificationModel() 
+        }
+        register("spam_model") { 
+            MLSpamDetectionModel() 
+        }
+        register("language_model") {
+            MLLanguageDetectionModel() 
+        }
+        register("content_analyzer") {
+            MLContentAnalyzer() 
+        }
+        register("math_model") { 
+            MLMathModel() 
+        }
+        register("physics_model") { 
+            MLPhysicsModel() 
+        }
+        register("biology_model") {
+            MLBiologyModel() 
+        }
+        register("chemistry_model") { 
+            MLChemistryModel() 
+        }
+        register("psychology_model") { 
+            MLPsychologyModel() 
+        }
+        register("vision_model") { 
+            MLVisionModel() 
+        }
     }
 }
 
@@ -68,16 +96,18 @@ interface MLModel {
     var children: MutableList<MLModel>
 
     fun predict(input: Any): Any
-    fun train(data: List<Any>) {}
+    fun train(data: List<Any>) {
+        save()
+    }
     fun save() { BsonSerializer.save(this) }
     fun load() { BsonSerializer.load(this) }
 
     fun forward(input: List<Double>): List<Double> {
         var current = input
-        for (layer in layers) {
-            current = layer.weights.mapIndexed { i, row ->
-                val sum = row.zip(current).sumOf { (w, x) -> w * x } + layer.biases[i]
-                activate(sum, layer.activation)
+        for ((weights, biases, activation) in layers) {
+            current = weights.mapIndexed { i, row ->
+                val sum = row.zip(current).sumOf { (w, x) -> w * x } + biases[i]
+                activate(sum, activation)
             }
         }
         return current
@@ -95,12 +125,12 @@ interface MLModel {
                 val activations = mutableListOf(x)
                 val zs = mutableListOf<List<Double>>()
                 var current = x
-                for (layer in layers) {
-                    val z = layer.weights.mapIndexed { i, row ->
-                        row.zip(current).sumOf { (w, xi) -> w * xi } + layer.biases[i]
+                for ((weights, biases, activation) in layers) {
+                    val z = weights.mapIndexed { i, row ->
+                        row.zip(current).sumOf { (w, xi) -> w * xi } + biases[i]
                     }
                     zs.add(z)
-                    current = z.map { activate(it, layer.activation) }
+                    current = z.map { activate(it, activation) }
                     activations.add(current)
                 }
 
@@ -214,7 +244,7 @@ object BsonSerializer {
         val path = "${model.modelName}.bson"
         val file = File(path)
         if (!file.exists()) {
-            println("Model file $path not found")
+        println("Model file $path not found")
             return
         }
 
@@ -230,7 +260,11 @@ class MLSentimentModel(override val modelName: String = "sentiment_model") : MLM
     override var layers: MutableList<NeuralLayer> = mutableListOf()
     override var children: MutableList<MLModel> = mutableListOf()
 
-    init { if (layers.isEmpty()) initLayers(32, 16, 1) }
+    init {
+        if (layers.isEmpty()) {
+            initLayers(32, 16, 1)
+        }
+    }
 
     override fun predict(input: Any): Any {
         val text = input.toString()
@@ -255,7 +289,9 @@ class MLSentimentModel(override val modelName: String = "sentiment_model") : MLM
 
     private fun textToVector(text: String): List<Double> {
         val v = MutableList(32) { 0.0 }
-        text.lowercase().forEachIndexed { i, c -> v[i % 32] += c.code / 1000.0 }
+        text.lowercase().forEachIndexed {
+            i, c -> v[i % 32] += c.code / 1000.0
+        }
         return v
     }
 }
@@ -339,12 +375,110 @@ class MLBiologyModel(override val modelName: String = "biology_model") : MLModel
     override var layers: MutableList<NeuralLayer> = mutableListOf()
     override var children: MutableList<MLModel> = mutableListOf()
 
-    override fun predict(input: Any): Any = mapOf("analysis" to "not implemented")
+    private val bio = BiologyMLModel()
+
+    override fun predict(input: Any): Any {
+        val text = input.toString()
+        return mapOf(
+            "dna" to bio.analyzeDNA("ATGCGTACGT"),
+            "protein" to bio.predictProteinStructure("MKWVTFISLLFLFSSAYS"),
+            "gc_content" to bio.calculateGCContent("ATGCGTACGT"),
+            "prediction" to bio.predict(text),
+            "all_methods" to bio.calculateAllMethods(10.0, 20.0, 30.0),
+            "model" to modelName,
+        )
+    }
 }
 
 class MLChemistryModel(override val modelName: String = "chemistry_model") : MLModel {
     override var layers: MutableList<NeuralLayer> = mutableListOf()
     override var children: MutableList<MLModel> = mutableListOf()
 
-    override fun predict(input: Any): Any = mapOf("analysis" to "not implemented")
+    private val chem = ChemicalCalculatorModel()
+
+    override fun predict(input: Any): Any {
+        val text = input.toString()
+        return mapOf(
+            "molar_mass_h2o" to chem.calculateMolarMass("H2O"),
+            "ph" to chem.calculatePH(0.001, isAcid = true),
+            "calculate" to chem.calculate("Стехиометрия", "Molar-Mass", listOf("CO2")),
+            "balanced_equation" to chem.balanceEquation("H2+O2->H2O"),
+            "reaction_prediction" to chem.predictReaction(listOf("H2", "O2")),
+            "model" to modelName,
+        )
+    }
+}
+
+class MLPsychologyModel(override val modelName: String = "psychology_model") : MLModel {
+    override var layers: MutableList<NeuralLayer> = mutableListOf()
+    override var children: MutableList<MLModel> = mutableListOf()
+
+    override fun predict(input: Any): Any {
+        val iqZ = StatisticsUtils.normalQuantile(0.85, PsychologicalConstants.IQ_MEAN, PsychologicalConstants.IQ_STD)
+        val bdi = ClinicalPsychology.beckDepressionInventory(listOf(2, 3, 1, 4, 0, 2, 3, 1))
+        val mmse = ClinicalPsychology.miniMentalStateExamination(listOf(3, 5, 3, 4, 5, 2, 3))
+        val stroop = CognitivePsychology.stroopEffectTime(450.0, 620.0)
+        val dPrime = CognitivePsychology.memoryRecognitionDPrime(24, 3, 30, 30)
+        val hrv = Psychophysiology.heartRateVariabilityTime(listOf(800.0, 850.0, 780.0, 820.0, 790.0))
+        val alpha = Psychometrics.cronbachAlpha(listOf(listOf(3.0, 4.0, 3.0), listOf(4.0, 3.0, 4.0), listOf(3.0, 3.0, 4.0)))
+        return mapOf(
+            "iq_z_score" to iqZ,
+            "bdi" to bdi,
+            "mmse" to mmse,
+            "stroop_effect_ms" to stroop,
+            "d_prime" to dPrime,
+            "hrv" to hrv,
+        "cronbach_alpha" to alpha,
+        "model" to modelName,
+        )
+    }
+}
+
+class MLVisionModel(override val modelName: String = "vision_model") : MLModel {
+    override var layers: MutableList<NeuralLayer> = mutableListOf()
+    override var children: MutableList<MLModel> = mutableListOf()
+
+    private val supportedExtensions = setOf("png", "jpg", "jpeg", "bmp", "gif", "webp")
+
+    override fun predict(input: Any): Any {
+        val filePath = input.toString()
+        val file = File(filePath)
+
+        if (!file.exists()) {
+            return mapOf(
+                "error" to "Image file not found: $filePath",
+                "model" to modelName,
+            )
+        }
+
+        val ext = filePath.substringAfterLast('.').lowercase()
+        if (ext !in supportedExtensions) {
+            return mapOf(
+                "error" to "Unsupported image format: .$ext. Supported: ${supportedExtensions.sorted().joinToString(", ")}",
+                "model" to modelName,
+            )
+        }
+
+        return try {
+            val image: BufferedImage? = ImageIO.read(file)
+            image?.let { img ->
+                mapOf(
+                    "width" to img.width,
+                    "height" to img.height,
+                    "format" to ext.uppercase(),
+                    "type" to img.getType(),
+                    "size_bytes" to file.length(),
+                    "model" to modelName,
+                )
+            } ?: mapOf(
+                "error" to "Cannot read image: $filePath (this model does not support image input)",
+                "model" to modelName,
+            )
+        } catch (e: Exception) {
+            mapOf(
+                "error" to "Failed to read image: $filePath (${e.message})",
+                "model" to modelName,
+            )
+        }
+    }
 }

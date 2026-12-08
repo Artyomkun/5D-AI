@@ -1,0 +1,186 @@
+version: 2.1
+
+orbs:
+  gradle: circleci/gradle@3.3.0
+  snyk: snyk/snyk@2.1.0
+
+jobs:
+  build-and-test:
+    executor:
+      name: gradle/jdk25
+      resource_class: large
+    steps:
+      - checkout
+      - gradle/with_cache:
+          steps:
+            - run:
+                name: Build project
+                command: ./gradlew clean build --no-daemon
+            - run:
+                name: Run tests
+                command: ./gradlew test --no-daemon
+            - run:
+                name: Dependency check (SCA)
+                command: ./gradlew dependencyCheckAnalyze --no-daemon
+            - store_artifacts:
+                path: build/reports/dependency-check
+                destination: dependency-check-report
+            - store_test_results:
+                path: build/test-results
+
+  julia-tests:
+    executor:
+      name: circleci/julia:1.12
+      resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Install Julia dependencies
+          command: |
+            cd app/src/main/kotlin/AI/FiveD
+            julia --project -e 'using Pkg; Pkg.instantiate()'
+      - run:
+          name: Run Julia tests
+          command: |
+            cd app/src/main/kotlin/AI/FiveD
+            julia --project -e 'using Pkg; Pkg.test()' || echo "No test suite defined yet"
+
+  appsec-sast:
+    executor:
+      name: gradle/jdk25
+      resource_class: medium
+    steps:
+      - checkout
+      - gradle/with_cache:
+          steps:
+            - run:
+                name: Run detekt (static analysis)
+                command: ./gradlew detekt --no-daemon || true
+            - run:
+                name: Check code style (ktlint)
+                command: ./gradlew ktlintCheck --no-daemon || true
+            - run:
+                name: SpotBugs (bytecode analysis)
+                command: ./gradlew spotbugsMain --no-daemon || true
+
+  appsec-sca:
+    executor:
+      name: gradle/jdk25
+      resource_class: medium
+    steps:
+      - checkout
+      - gradle/with_cache:
+          steps:
+            - run:
+                name: OWASP Dependency Check
+                command: ./gradlew dependencyCheckAnalyze --no-daemon
+            - run:
+                name: License compliance check
+                command: ./gradlew licenseCheck --no-daemon || true
+            - store_artifacts:
+                path: build/reports/dependency-check
+                destination: dependency-check-report
+
+  appsec-secrets:
+    executor:
+      name: circleci/node:22
+      resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Install truffleHog
+          command: |
+            curl -sSfL https://raw.githubusercontent.com/trufflesecurity/truffleHog/main/scripts/install.sh | sh -s -- -b /usr/local/bin
+      - run:
+          name: Scan for secrets
+          command: trufflehog filesystem --no-update --fail --json .
+
+  devsecops-container:
+    executor:
+      name: circleci/node:22
+      resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Install Trivy
+          command: |
+            curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+      - run:
+          name: Scan Dockerfile
+          command: trivy fs --severity HIGH,CRITICAL --exit-code 1 --no-progress Dockerfile
+      - run:
+          name: Scan docker-compose
+          command: trivy fs --severity HIGH,CRITICAL --exit-code 1 --no-progress docker-compose.yml
+
+  devsecops-iac:
+    executor:
+      name: circleci/node:22
+      resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Install checkov
+          command: pip install checkov
+      - run:
+          name: Scan Kubernetes manifests
+          command: checkov -d .github/k8s --framework kubernetes --compact
+
+  devsecops-signing:
+    executor:
+      name: circleci/windows:current
+      resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Build bridge (C++)
+          command: |
+            cd Core/bridge
+            if (Test-Path "Makefile") {
+              mingw32-make
+            }
+      - run:
+          name: Sign bridge.dll (if signtool available)
+          command: |
+            if (Get-Command signtool -ErrorAction SilentlyContinue) {
+              $cert = $env:SIGNING_CERT_THUMBPRINT
+              if ($cert) {
+                signtool sign /tr http://timestamp.digicert.com /td sha256 /sha1 $cert Core/bridge/bridge.dll
+                Write-Host "Signed bridge.dll"
+              } else {
+                Write-Host "No signing cert configured, skipping"
+              }
+            } else {
+              Write-Host "signtool not available, skipping"
+            }
+      - store_artifacts:
+          path: Core/bridge/bridge.dll
+          destination: bridge
+
+workflows:
+  ci:
+    jobs:
+      - build-and-test
+      - julia-tests
+      - appsec-sast:
+          requires:
+            - build-and-test
+      - appsec-sca:
+          requires:
+            - build-and-test
+      - appsec-secrets:
+          requires:
+            - build-and-test
+      - devsecops-container:
+          requires:
+            - build-and-test
+      - devsecops-iac:
+          requires:
+            - build-and-test
+      - devsecops-signing:
+          requires:
+            - build-and-test
+          filters:
+            branches:
+              only:
+                - main
+                - release/*

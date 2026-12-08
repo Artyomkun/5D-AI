@@ -19,7 +19,7 @@ mutable struct Connection5D
     strength::Float64
 end
 
-const neural_server_url = "http://localhost:8080"
+const neural_server_url = "http://localhost:8081"
 
 mutable struct NeuralNetwork5D
     neurons::Vector{Neuron5D}

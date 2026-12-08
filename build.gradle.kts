@@ -9,8 +9,8 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.bundling.Zip
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.4.21"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.21"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
     id("org.owasp.dependencycheck") version "12.2.2"
     id("se.bjurr.gradle.update-versions") version "3.0.3"
     id("com.gradleup.shadow") version "9.6.1"
@@ -32,8 +32,6 @@ if (envFile.exists()) {
 group = "AI"
 version = "1.0.0"
 
-val kotlinCoroutinesVersion = "1.11.0"
-
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(25))
@@ -41,6 +39,8 @@ java {
 }
 
 kotlin {
+    sourceSets["main"].kotlin.srcDir("src/main/java")
+    sourceSets["test"].kotlin.srcDir("src/test/java")
     jvmToolchain(25)
 }
 
@@ -79,44 +79,51 @@ abstract class RunAppTask @Inject constructor(
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlinCoroutinesVersion")
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
-    implementation("org.jsoup:jsoup:1.23.2")
-    implementation("com.squareup.okhttp3:okhttp:5.5.0")
-    implementation("tools.jackson.core:jackson-databind:3.2.4")
-    implementation("tools.jackson.core:jackson-core:3.2.4")
-    implementation("tools.jackson.module:jackson-module-kotlin:3.2.4")
-    implementation("org.json:json:20231013")
-    implementation("org.apache.commons:commons-math3:3.6.1")
-    implementation("org.apache.commons:commons-text:1.15.0")
-    implementation("commons-io:commons-io:2.15.1")
-    implementation("org.apache.commons:commons-compress:1.26.1")
-    implementation("org.apache.opennlp:opennlp-tools:3.0.0-M6")
-    implementation("org.jetbrains.kotlinx:multik-core:0.3.1")
-    implementation("ai.hypergraph:kotlingrad:0.4.7")
-    implementation("org.jetbrains.kotlinx:kotlin-deeplearning-api:0.5.2")
-    implementation("io.insert-koin:koin-core:4.2.2")
-    implementation("org.mongodb:bson-kotlinx:5.13.0")
-    implementation("org.slf4j:slf4j-api:2.0.13")
-    implementation("ch.qos.logback:logback-classic:1.6.5")
-    implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
-    implementation("androidx.annotation:annotation:1.7.0")
-    implementation("androidx.collection:collection:1.4.0")
-    implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
-    testImplementation(kotlin("test-junit5"))
-    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$kotlinCoroutinesVersion")
-    testImplementation("io.mockk:mockk:1.13.10")
-    implementation(platform("io.projectreactor:reactor-bom:2025.0.7"))
-    implementation("io.projectreactor:reactor-core")
-    implementation(platform("io.modelcontextprotocol.sdk:mcp-bom:2.2.0-M1"))
-    implementation("io.modelcontextprotocol.sdk:mcp")
+    implementation(kotlin("stdlib"))
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.datetime)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.jsoup)
+    implementation(libs.okhttp)
+    implementation(libs.jackson.databind)
+    implementation(libs.jackson.core)
+    implementation(libs.jackson.module.kotlin)
+    implementation(libs.json)
+    implementation(libs.commons.math3)
+    implementation(libs.commons.text)
+    implementation(libs.commons.io)
+    implementation(libs.commons.compress)
+    implementation(libs.opennlp.tools)
+    implementation(libs.multik.core)
+    implementation(libs.kotlingrad)
+    implementation(libs.kotlin.deeplearning.api)
+    implementation(libs.koin.core)
+    implementation(libs.bson.kotlinx)
+    implementation(libs.slf4j.api)
+    implementation(libs.logback.classic)
+    implementation(libs.kotlin.logging.jvm)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.collection)
+    implementation(libs.caffeine)
+    testImplementation(libs.kotlin.test.junit5)
+    testImplementation(libs.junit.jupiter)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
+    implementation(platform(libs.reactor.bom))
+    implementation(libs.reactor.core)
+    implementation(platform(libs.mcp.bom))
+    implementation(libs.mcp)
 }
 
 application {
     mainClass.set("AI.Core.AppKt")
+    applicationDefaultJvmArgs = listOf(
+        "-Djava.library.path=.;C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/Core/bridge/build;C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/Core/bridge/libcxxwrap-julia/build/bin;C:/Program Files/Zulu/zulu-21/bin;C:/Program Files/Zulu/zulu-21/bin/server;C:/Users/selem/.julia/juliaup/julia-1.13.1+0.x64.w64.mingw32/bin;C:/Program Files/mingw64/bin"
+    )
+}
+
+tasks.named<JavaExec>("run") {
+    environment("PATH", "C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/Core/bridge/build;C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/Core/bridge/libcxxwrap-julia/build/bin;C:/Program Files/Zulu/zulu-21/bin;C:/Program Files/Zulu/zulu-21/bin/server;C:/Users/selem/.julia/juliaup/julia-1.13.1+0.x64.w64.mingw32/bin;C:/Program Files/mingw64/bin;" + (System.getenv("PATH") ?: ""))
 }
 
 tasks.named<ShadowJar>("shadowJar") {
@@ -140,6 +147,11 @@ tasks.named<ShadowJar>("shadowJar") {
 
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     exclude("META-INF/*.RSA", "META-INF/*.SF", "META-INF/*.DSA")
+    exclude("META-INF/LICENSE", "META-INF/NOTICE", "META-INF/LICENSE.txt", "META-INF/NOTICE.txt")
+    exclude("META-INF/DEPENDENCIES")
+    exclude("META-INF/kotlin-jupyter-libraries/libraries.json")
+    exclude("opennlp/tools/util/opennlp.version")
+    exclude("libsvm-copyright.txt")
 }
 
 tasks.withType<Zip> {

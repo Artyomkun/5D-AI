@@ -1,4 +1,5 @@
-﻿#include "jlcxx/jlcxx.hpp"
+#include "jlcxx/jlcxx.hpp"
+#include "jlcxx/functions.hpp"
 #include <jni.h>
 #include <string>
 #include <stdexcept>
@@ -12,8 +13,8 @@ static std::vector<JavaVMOption> g_vm_options;
 static JNIEnv* get_env() {
     if (!g_jvm) throw std::runtime_error("JVM not initialized");
     JNIEnv* env = nullptr;
-    jint res = g_jvm->GetEnv((void**)&env, JNI_VERSION_12);
-    if (res == JNI_ETACHED) {
+    jint res = g_jvm->GetEnv((void**)&env, JNI_VERSION_1_8);
+    if (res == JNI_EDETACHED) {
         if (g_jvm->AttachCurrentThread((void**)&env, nullptr) != JNI_OK) {
             throw std::runtime_error("Failed to attach thread to JVM");
         }
@@ -36,7 +37,7 @@ static void init_jvm(const std::string& classpath) {
     }
 
     JavaVMInitArgs vm_args;
-    vm_args.version = JNI_VERSION_12;
+    vm_args.version = JNI_VERSION_1_8;
     vm_args.nOptions = static_cast<jint>(g_vm_options.size());
     vm_args.options = g_vm_options.data();
     vm_args.ignoreUnrecognized = JNI_FALSE;
@@ -145,25 +146,64 @@ JLCXX_MODULE define_julia_module(jlcxx::Module& mod) {
 
 static bool g_julia_initialized = false;
 
+extern "C" JNIEXPORT jstring JNICALL
+Java_AI_Core_UniversalAIApp_mlPredict(JNIEnv* env, jclass clazz, jstring model_name, jstring input) {
+    (void)clazz;
+    if (!model_name || !input) {
+        jclass ie = env->FindClass("java/lang/IllegalArgumentException");
+        if (ie) env->ThrowNew(ie, "model_name or input is null");
+        return nullptr;
+    }
+
+    const char* c_model = env->GetStringUTFChars(model_name, nullptr);
+    const char* c_input = env->GetStringUTFChars(input, nullptr);
+
+    std::string result;
+    try {
+        result = ml_predict(c_model, c_input);
+    } catch (const std::exception& e) {
+        env->ReleaseStringUTFChars(model_name, c_model);
+        env->ReleaseStringUTFChars(input, c_input);
+        jclass re = env->FindClass("java/lang/RuntimeException");
+        if (re) env->ThrowNew(re, e.what());
+        return nullptr;
+    }
+
+    env->ReleaseStringUTFChars(model_name, c_model);
+    env->ReleaseStringUTFChars(input, c_input);
+
+    return env->NewStringUTF(result.c_str());
+}
+
 extern "C" JNIEXPORT void JNICALL
 Java_AI_Core_UniversalAIApp_autoDiscoverAndInitialize(JNIEnv* env, jclass clazz) {
     (void)env;
     (void)clazz;
     try {
-        // Инициализация Julia runtime (только один раз)
         if (!g_julia_initialized) {
             jl_init();
             g_julia_initialized = true;
         }
 
-        // Загружаем модуль FiveDimensionalSystem из файла
-        jl_eval_string("include(\"app/src/main/kotlin/AI/FiveD/Visualization/FiveDimensionalSystem.jl\")");
-        jl_eval_string("using .FiveDimensionalSystem");
+jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/NeuralModels.jl\")");
+if (jl_exception_occurred()) {
+    jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
+    throw std::runtime_error("Julia include NeuralModels failed");
+}
+jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/Visualization/FiveDimensionalSystem.jl\")");
+if (jl_exception_occurred()) {
+    jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
+    throw std::runtime_error("Julia include failed");
+}
+jl_eval_string("using .FiveDimensionalSystem");
+if (jl_exception_occurred()) {
+    throw std::runtime_error("Julia using failed");
+}
 
-        // Прямой вызов Julia-функции autoDiscoverAndInitialize()
-        jlcxx::JuliaFunction func("FiveDimensionalSystem.autoDiscoverAndInitialize");
+        jlcxx::JuliaFunction func("autoDiscoverAndInitialize");
         func();
     } catch (const std::exception& e) {
-        throw std::runtime_error(std::string("Julia autoDiscoverAndInitialize failed: ") + e.what());
+        jclass re = env->FindClass("java/lang/RuntimeException");
+        if (re) env->ThrowNew(re, e.what());
     }
 }

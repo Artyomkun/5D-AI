@@ -1,6 +1,6 @@
 package AI.ML.AIModels.Data
 
-import ai.utils.Data
+import AI.Utils.Data
 import kotlinx.serialization.json.Json
 import java.util.concurrent.TimeUnit
 import java.io.File

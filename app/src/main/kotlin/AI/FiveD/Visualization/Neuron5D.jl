@@ -1,4 +1,4 @@
-﻿module Neuron5D
+module Neuron5D
 
 using LinearAlgebra
 import .FiveDimensionalSystem: project_to_5d, project_to_3d

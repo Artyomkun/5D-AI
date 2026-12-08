@@ -1,4 +1,4 @@
-﻿module FiveDVisualization
+module FiveDVisualization
 
 using Plots
 using LinearAlgebra

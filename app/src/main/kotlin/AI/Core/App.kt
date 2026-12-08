@@ -1,8 +1,8 @@
 package AI.Core
 
 import AI.ML.MLService
-import ai.utils.AppUpdater
-import ai.utils.McpServer
+import AI.Utils.AppUpdater
+import AI.Utils.McpServer
 import kotlin.concurrent.thread
 
 class UniversalAIApp {
@@ -64,6 +64,7 @@ class UniversalAIApp {
 
     fun shutdown() {
         println("[UniversalAIApp] Shutting down...")
+        McpServer.getInstance(this).stop()
     }
 }
 

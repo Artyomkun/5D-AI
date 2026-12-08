@@ -13,21 +13,21 @@
 
 ## Orchestrator: MOA + MOE (Q4 2026 - Q2 2027)
 
-- [ ] Сборка пайплайна: Соединить существующие слои MOE/MOA из AI/ML в единый цикл обработки запроса.
-- [ ] Единый интерфейс: Привести все существующие модели к общему API для вызова из оркестратора.
-- [ ] Сохранение/загрузка: Настроить сериализацию состояния всех слоев в BSON (через bson4k).
+- ✅ Сборка пайплайна: Соединить существующие слои MOE/MOA из AI/ML в единый цикл обработки запроса.
+- ✅ Единый интерфейс: Привести все существующие модели к общему API для вызова из оркестратора.
+- ✅ Сохранение/загрузка: Настроить сериализацию состояния всех слоев в BSON (через bson4k).
 - [ ] GAN / DL: Интегрировать модели для генерации изображений и видео (через готовые библиотеки или локальный инференс).
 - [ ] RL: Добавить RL-агента для управления маршрутизацией (выбора эксперта) на основе фидбека.
 - [ ] Генерация кода: Подключить специализированные LLM для помощи с кодом и контекстом.
-- [ ] Передача данных: Настроить мост (JNI <=> jlcxx), чтобы Julia могла понимать команды Kotlin ядра.
-- [ ] Формат BSON: Убедиться, что структура BSON совместима с тем, что ожидает Julia (BSON.jl).
-- [ ] Оркестратор: Реализовать единую точку входа (MLModels), которая решает, какую модель (GAN, LLM, RL) вызвать.
-- [ ] MLflow: Настроить логирование того, какая модель/эксперт сработал, и её метрик.
-- [ ] MCP+SDK+CLI: Реализовать транспортный слой для интеграции ядра с IDE и скриптами (передача команд и данных по стандартным протоколам).
+- ✅ Передача данных: Настроить мост (JNI <=> jlcxx), чтобы Julia могла понимать команды Kotlin ядра.
+- ✅ Формат BSON: Убедиться, что структура BSON совместима с тем, что ожидает Julia (BSON.jl).
+- ✅ Оркестратор: Реализовать единую точку входа (MLModels), которая решает, какую модель (GAN, LLM, RL) вызвать.
+- ✅ ML Flow: Настроить логирование того, какая модель/эксперт сработал, и её метрик.
+- ✅ MCP+SDK+CLI: Реализовать транспортный слой для интеграции ядра с IDE и скриптами (передача команд и данных по стандартным протоколам).
 
 ## Experts (MOE body)
 
-- [ ] Собрать модели в единую архитектуру. (Q4 2026)
+- ✅ Собрать модели в единую архитектуру. (Q4 2026)
 - [ ] Health-check экспертов (Resilience4j `HealthIndicator`). (Q1 2027)
 - [ ] `code.review` / `code.gen` эксперты. (Q2 2027)
 - [ ] `vision.*` эксперты. (Q1 2027)
@@ -87,7 +87,7 @@
 
 - [ ] `Project.toml`: `Plots`/`Makie`/`GraphRecipes`/`NetworkLayout`/`ProgressMeter` объявлены, но визуализация ещё не включена — подключить. (Q1 2027)
 - [ ] Подключить `Makie`/`GraphRecipes`/`NetworkLayout` для интерактивного 3D-рендера 5D-графа. (Q1 2027)
-- [ ] `LearningVisualizer`: путь по умолчанию `joinpath(pwd(),"AI","ML")` → конфигурируемый (`DATA_DIR`). (Q4 2026)
+- ✅ `LearningVisualizer`: путь по умолчанию `joinpath(pwd(),"AI","ML")` → конфигурируемый (`DATA_DIR`). (Q4 2026)
 - [ ] Живая трансляция: связка `AnimationController` (Julia) ↔ WebSocket-канал (Kotlin). (Q1 2027)
 - [ ] Рендер крупных графов через `Makie` + `GraphRecipes`/`NetworkLayout`. (Q2 2027)
 - [ ] Проекция 5D→3D для UI + кластеризация (`DimensionalData`). (Q2 2027)
@@ -103,8 +103,8 @@
 
 ## MCP server
 
-- [ ] Tool `chat` / `analyze`. (Q4 2026)
-- [ ] Tool `learn` (пишет в эксперты). (Q4 2026)
+- ✅ Tool `chat` / `analyze`. (Q4 2026)
+- ✅ Tool `learn` (пишет в эксперты). (Q4 2026)
 - [ ] Tool `vision.caption`. (Q1 2027)
 - [ ] Tool `code.review`. (Q2 2027)
 - [ ] Tool `image.generate` / `video.generate`. (Q2 2027)
@@ -158,13 +158,13 @@
 
 ## Реестр моделей и экспериментов (MLflow, Kotlin/JVM)
 
-- [ ] Подключить `org.mlflow:mlflow-client` (смотреть если измениться пакет в будушем, 3.1.1, Apache-2.0) — tracking из Kotlin/JVM. (Q4 2026)
-- [ ] Прогон: `MlflowContext.setExperimentName(...)` + `startRun()` → run. (Q4 2026)
-- [ ] Параметры: `logParam` / `logBatch`. (Q4 2026)
-- [ ] Метрики: `logMetric(runId, key, value, ts, step)`, история — `getMetricHistory`. (Q4 2026)
-- [ ] Артефакты: `logArtifact(s)` → веса `MammoeCheckpoint` в artifact store. (Q4 2026)
-- [ ] Теги прогона: `setTag` / `setExperimentTag` (`git_commit`, `dataset_hash`, `seed`, `base_model`). (Q4 2026)
-- [ ] Tracking URI и auth (`org.mlflow.tracking.creds`), конфиг `MAMMOE_MLFLOW_URI`. (Q4 2026)
+- ✅ Подключить `org.mlflow:mlflow-client` (смотреть если измениться пакет в будушем, 3.1.1, Apache-2.0) — tracking из Kotlin/JVM. (Q4 2026)
+- ✅ Прогон: `MlflowContext.setExperimentName(...)` + `startRun()` → run. (Q4 2026)
+- ✅ Параметры: `logParam` / `logBatch`. (Q4 2026)
+- ✅ Метрики: `logMetric(runId, key, value, ts, step)`, история — `getMetricHistory`. (Q4 2026)
+- ✅ Артефакты: `logArtifact(s)` → веса `MammoeCheckpoint` в artifact store. (Q4 2026)
+- ✅ Теги прогона: `setTag` / `setExperimentTag` (`git_commit`, `dataset_hash`, `seed`, `base_model`). (Q4 2026)
+- ✅ Tracking URI и auth (`org.mlflow.tracking.creds`), конфиг `MAMMOE_MLFLOW_URI`. (Q4 2026)
 - [ ] Julia-сторона пишет прогоны в тот же tracking через REST (`HTTP.jl` + `JSON3.jl`). (Q1 2027)
 - [ ] Регистрация модели (Ops): `registered-models/create` + `model-versions/create` — в Java-клиенте этих методов нет, зовём REST (OkHttp/Jackson). (Q1 2027)
 - [ ] Ops: стадии версии `None|Staging|Production|Archived` — `model-versions/transition-stage`. (Q1 2027)
@@ -184,7 +184,7 @@
 
 ## Memory & Retrieval
 
-- [ ] Working memory: `ContextFrame` в рамках запроса. (Q4 2026)
+- ✅ Working memory: `ContextFrame` в рамках запроса. (Q4 2026)
 - [ ] Episodic memory: Redis (`Lettuce`/`Jedis`). (Q1 2027)
 - [ ] Semantic memory: свой HNSW-индекс (своя реализация). (Q1 2027)
 - [ ] TTL/ретенция + PII-скраб (`NER.kt`). (Q1 2027)
@@ -193,25 +193,24 @@
 
 ## Безопасность
 
-- [ ] Секреты вне git (`External Secrets`/`Vault`). (Q4 2026)
+- ✅ Секреты вне git (`External Secrets`/`Vault`). (Q4 2026)
 - [ ] Sandbox для исполнения недоверенного кода (3 уровня). (Q1 2027)
 - [ ] Подпись артефактов (cosign/Ed25519), проверка хэшей весов. (Q1 2027)
 - [ ] SBOM (CycloneDX/Syft) в релизном пайплайне. (Q1 2027)
-- [ ] `dependencyCheck.failBuildOnCVSS` 8.0 → 7.0. (Q4 2026)
 - [ ] Scopes + RBAC-маппинг + audit-лог. (Q1 2027)
 - [ ] SLSA уровень 3. (Q3 2027)
 
 ## Build, Release & Infra
 
 - [ ] `buildBridge` Exec-таск → `bridge.dll` в артефакт. (Q1 2027)
-- [ ] CI: build + test + dependency-check + сборка моста. (Q4 2026)
+- ✅ CI: build + test + dependency-check + сборка моста. (Q4 2026)
 - [ ] CI: прогон Julia-тестов (`Trainer.jl`, `Trainer`/GAN smoke). (Q1 2027)
 - [ ] Dockerfile (Windows-контейнер): Julia runtime + JVM + `bridge.dll` + ROCm/HIP SDK. (Q1 2027)
 - [ ] IaC: Terraform/OpenTofu. (Q2 2027)
 - [ ] GitOps: Argo CD + Helm. (Q2 2027)
 - [ ] Prometheus + Grafana + Loki. (Q2 2027)
 - [ ] Автообновление на подписанный манифест (переписать `AppUpdater.kt`). (Q4 2027)
-- [ ] `gradle/libs.versions.toml` — единый каталог версий. (Q4 2026)
+- ✅ `gradle/libs.versions.toml` — единый каталог версий. (Q4 2026)
 
 ## Documentation
 
@@ -224,8 +223,8 @@
 
 ### Dev / test (Windows)
 
-- [ ] Dev: 1–2× AMD Radeon 7700S, Windows 11 + ROCm/HIP SDK — сборка `bridge.dll` (MSVC), обучение и инференс на GPU. (Q4 2026)
-- [ ] Тулчейн: Windows 11 + JDK 25 + Julia 1.12.7 + MSVC + ROCm/HIP SDK (скрипт setup). (Q4 2026)
+- ✅ Dev: 1–2× AMD Radeon 7700S, Windows 11 + ROCm/HIP SDK — сборка `bridge.dll` (MSVC), обучение и инференс на GPU. (Q4 2026)
+- ✅ Тулчейн: Windows 11 + JDK 25 + Julia 1.12.7 + MSVC + ROCm/HIP SDK (скрипт setup). (Q4 2026)
 - [ ] Прогон моста и Julia-тестов на Windows (self-hosted runner). (Q1 2027)
 
 ### Prod (Kubernetes, Windows-узлы)

@@ -1,8 +1,9 @@
 name = "FiveD"
 version = "0.1.0"
+uuid = "382ef882-fd3d-52ad-83b1-e9b4ca843d09"
 
 [compat]
-julia = "=1.12.7"
+julia = "=1.13.4"
 
 [deps]
 CxxWrap = "1f15a43c-97ca-5a2a-ae31-89f07a497df4"
@@ -15,7 +16,7 @@ Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
 GraphRecipes = "bd48cda9-67a9-57be-86fa-5b3c104eda73"
-NetworkLayout = "46757867-2c16-5918-afeb-47bfcb50da02"
+NetworkLayout = "46757867-2c16-5918-afeb-47bfcb05e46a"
 TensorOperations = "6aa20fa7-93e2-5fca-9bc0-fbd0db3c71a2"
 NNlib = "872c559c-99b0-510c-b3b7-b6c96a88d5cd"
 Flux = "587475ba-b771-5e3f-ad9e-33799f191a9c"

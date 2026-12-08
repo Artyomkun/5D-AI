@@ -1,6 +1,6 @@
 package AI.ML.AIModels.Data
 
-import ai.utils.Data
+import AI.Utils.Data
 import kotlinx.serialization.json.Json
 import kotlin.math.roundToInt
 import mu.KotlinLogging

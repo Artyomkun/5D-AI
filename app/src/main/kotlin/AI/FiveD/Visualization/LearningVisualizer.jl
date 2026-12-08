@@ -55,12 +55,13 @@ const WINDOW_HEIGHT = 900.0
 const CHART_HEIGHT = 300.0
 const REPORT_FILE_PATTERN = r"^data_report_\d+\.json$"
 const DATE_FORMATTER = dateformat"yyyy-mm-dd HH:MM:SS"
+const DEFAULT_DATA_DIR = joinpath(pwd(), "AI", "ML")
 
 struct DataVisualizer
     dataDir::String
 end
 
-DataVisualizer() = DataVisualizer(joinpath(pwd(), "AI", "ML"))
+DataVisualizer() = DataVisualizer(get(ENV, "DATA_DIR", DEFAULT_DATA_DIR))
 
 function load_reports(v::DataVisualizer)::Vector{DataReport}
     if !isdir(v.dataDir)

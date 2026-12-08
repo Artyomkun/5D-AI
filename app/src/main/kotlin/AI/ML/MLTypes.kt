@@ -30,7 +30,7 @@ interface MLModelService {
     fun getStatus(): ModelStatus
 }
 
-class MLModelServiceAdapter(private val model: AI.ML.MLModel) : MLModelService {
+class MLModelServiceAdapter(private val model: MLModel) : MLModelService {
     override val modelName: String = model.modelName
     override fun predict(input: Any): Any = model.predict(input)
     override fun train(data: List<Any>): Boolean {

@@ -1,4 +1,4 @@
-﻿module NeuralConnection
+module NeuralConnection
 
 using LinearAlgebra
 import .FiveDimensionalSystem: project_to_3d, calculate_connection_width

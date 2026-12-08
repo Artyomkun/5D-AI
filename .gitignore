@@ -50,9 +50,6 @@ bin/
 .securesense
 bin
 
-# Infra
-k8s/**
-
 # Datasets
 app/src/main/resources
 

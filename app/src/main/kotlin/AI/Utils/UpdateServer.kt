@@ -1,4 +1,4 @@
-package ai.utils
+package AI.Utils
 
 import AI.Core.UniversalAIApp
 import kotlinx.serialization.Serializable

@@ -1,4 +1,4 @@
-﻿module RenderUtils
+module RenderUtils
 
 using Base.Threads
 using Base.Threads

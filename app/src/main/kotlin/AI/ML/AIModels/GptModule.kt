@@ -427,8 +427,7 @@ class GptModule(
         }
         @Suppress("UNCHECKED_CAST")
         val v = param as VVar<DReal, D8>
-        @Suppress("UNCHECKED_CAST")
-        val grad = loss.d(v) as VFun<DReal, D8>
+        val grad = loss.d(v)
         return Array(1) { grad.evalVec() }
     }
 

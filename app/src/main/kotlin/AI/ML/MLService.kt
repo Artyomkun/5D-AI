@@ -1,3 +1,4 @@
+@file:Suppress("PACKAGE_NAME")
 package AI.ML
 
 import AI.ML.AIModels.ModelManager
@@ -12,29 +13,27 @@ class MLService {
     }
 
     fun initializeMLModels(): Map<String, Any> {
-        val initResult = modelManager.initializeFullSystem()
-        
+        modelManager.initializeFullSystem()
+
         modelManager.getAllModels().forEach { (key, model) ->
-            val modelService = model as? MLModelService
-            if (modelService != null) {
-                models[key] = modelService
-                val runtime = Runtime.getRuntime()
-                val totalGB = runtime.maxMemory() / 1024.0 / 1024.0 / 1024.0
-                val availableGB = runtime.freeMemory() / 1024.0 / 1024.0 / 1024.0
-                val usedPercent = ((runtime.totalMemory() - runtime.freeMemory()) / runtime.maxMemory().toDouble()) * 100.0
-                
-                modelStatus[key] = ModelStatus(
-                    categoriesLoaded = listOf("default"),
-                    trainingHistoryCount = 0,
-                    memoryUsage = MemoryUsage(
-                        totalGB = totalGB,
-                        availableGB = availableGB,
-                        usedPercent = usedPercent,
-                        modelsInMemory = models.size
-                    ),
-                    lastTraining = mapOf("timestamp" to System.currentTimeMillis())
-                )
-            }
+            val modelService = if (model is MLModelService) model else MLModelServiceAdapter(model)
+            models[key] = modelService
+            val runtime = Runtime.getRuntime()
+            val totalGB = runtime.maxMemory() / 1024.0 / 1024.0 / 1024.0
+            val availableGB = runtime.freeMemory() / 1024.0 / 1024.0 / 1024.0
+            val usedPercent = ((runtime.totalMemory() - runtime.freeMemory()) / runtime.maxMemory().toDouble()) * 100.0
+
+            modelStatus[key] = ModelStatus(
+                categoriesLoaded = listOf("default"),
+                trainingHistoryCount = 0,
+                memoryUsage = MemoryUsage(
+                    totalGB = totalGB,
+                    availableGB = availableGB,
+                    usedPercent = usedPercent,
+                    modelsInMemory = models.size
+                ),
+                lastTraining = mapOf("timestamp" to System.currentTimeMillis())
+            )
         }
 
         val modelCount = models.size

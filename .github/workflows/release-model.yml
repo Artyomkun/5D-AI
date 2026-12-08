@@ -1,0 +1,61 @@
+name: Register and Release Model to Hugging Face
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6.4.1
+
+      - name: Build project
+        run: ./gradlew clean build --no-daemon
+
+      - name: Install huggingface-cli
+        shell: pwsh
+        run: |
+          pip install huggingface_hub[cli]
+
+      - name: Login to Hugging Face
+        shell: pwsh
+        run: |
+          hf auth login --token ${{ secrets.HF_TOKEN }}
+
+      - name: Locate .bson model files
+        shell: pwsh
+        run: |
+          $models = Get-ChildItem -Path . -Filter "*.bson" -Recurse | Select-Object -ExpandProperty FullName
+          if (-not $models) {
+            Write-Error "No .bson model files found"
+            exit 1
+          }
+          $models | ForEach-Object { Write-Host "Found model: $_" }
+
+      - name: Upload models to Hugging Face
+        shell: pwsh
+        run: |
+          $repoId = "Artyomkun/5D-AI-models"
+          $tag = "${{ github.ref_name }}"
+          $models = Get-ChildItem -Path . -Filter "*.bson" -Recurse | Select-Object -ExpandProperty FullName
+          
+          foreach ($model in $models) {
+            $fileName = Split-Path $model -Leaf
+            Write-Host "Uploading $fileName to $repoId..."
+            hf upload $model $repoId --path-in-repo "models/$tag/$fileName" --repo-type model --commit-message "Release $tag: $fileName"
+          }
