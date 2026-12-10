@@ -185,20 +185,20 @@ Java_AI_Core_UniversalAIApp_autoDiscoverAndInitialize(JNIEnv* env, jclass clazz)
             g_julia_initialized = true;
         }
 
-jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/NeuralModels.jl\")");
-if (jl_exception_occurred()) {
-    jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
-    throw std::runtime_error("Julia include NeuralModels failed");
-}
-jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/Visualization/FiveDimensionalSystem.jl\")");
-if (jl_exception_occurred()) {
-    jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
-    throw std::runtime_error("Julia include failed");
-}
-jl_eval_string("using .FiveDimensionalSystem");
-if (jl_exception_occurred()) {
-    throw std::runtime_error("Julia using failed");
-}
+        jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/NeuralModels.jl\")");
+        if (jl_exception_occurred()) {
+            jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
+            throw std::runtime_error("Julia include NeuralModels failed");
+        }
+        jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/Visualization/FiveDimensionalSystem.jl\")");
+        if (jl_exception_occurred()) {
+            jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
+            throw std::runtime_error("Julia include failed");
+        }
+        jl_eval_string("using .FiveDimensionalSystem");
+        if (jl_exception_occurred()) {
+            throw std::runtime_error("Julia using failed");
+        }
 
         jlcxx::JuliaFunction func("autoDiscoverAndInitialize");
         func();

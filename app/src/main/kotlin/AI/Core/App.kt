@@ -3,7 +3,7 @@ package AI.Core
 import AI.ML.MLService
 import AI.Utils.AppUpdater
 import AI.Utils.McpServer
-import kotlin.concurrent.thread
+import kotlinx.coroutines.*
 
 class UniversalAIApp {
     private val updater = AppUpdater()
@@ -15,11 +15,12 @@ class UniversalAIApp {
         autoDiscoverAndInitialize()
     }
 
+    @OptIn(DelicateCoroutinesApi::class)
     fun startMcpServer() {
-        thread(isDaemon = true) {
+        GlobalScope.launch {
             try {
                 println("[UniversalAIApp] Starting MCP server...")
-                McpServer.getInstance(this).start()
+                McpServer.getInstance(this@UniversalAIApp).start()
             } catch (e: Exception) {
                 println("[UniversalAIApp] MCP server error: ${e.message}")
             }

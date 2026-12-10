@@ -14,7 +14,7 @@ object FileUtils {
     fun saveModelData(modelName: String, data: Map<String, Any>) {
         try {
             val file = File("models/$modelName.json")
-            file.parentFile.mkdirs()
+            file.parentFile?.mkdirs()
             FileWriter(file).use { writer ->
                 writer.write(json.encodeToString(data))
             }
