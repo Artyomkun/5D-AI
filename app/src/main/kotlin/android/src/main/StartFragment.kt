@@ -1,11 +1,11 @@
 package android.src.main
 
-import android.animation.ValueAnimator
-import android.view.animation.LinearInterpolator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
+import android.animation.ValueAnimator
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebResourceRequest
@@ -14,6 +14,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import android.src.main.auth.AuthRepository
@@ -178,22 +179,37 @@ class StartFragment: Fragment() {
         outState.putString("pendingOtpEmail", pendingOtpEmail)
     }
 
-    /** Плавное белое переливание (шеймер) поверх кнопки «Войти» слева направо */
     private fun startLoginShimmer() {
-        val shimmer = view?.findViewById<View>(R.id.btnLoginShimmer) ?: return
+        val container = view?.findViewById<FrameLayout>(
+            R.id.loginButtonContainer
+        ) ?: return
+
+        val shimmer = container.findViewById<View>(
+            R.id.btnLoginShimmer
+        )
 
         shimmer.post {
-            val width = shimmer.width.toFloat()
+            val containerWidth = container.width.toFloat()
+            val shimmerWidth = shimmer.width.toFloat()
 
-            // Анимация от -width/2 до width/2 — блик остается внутри границ кнопки
-            val animator = ValueAnimator.ofFloat(-width / 2f, width / 2f)
-            animator.duration = 1500L
-            animator.repeatCount = ValueAnimator.INFINITE
-            animator.interpolator = LinearInterpolator()
-            animator.addUpdateListener { animation ->
-                shimmer.translationX = animation.animatedValue as Float
+            if (containerWidth <= 0f || shimmerWidth <= 0f) return@post
+
+            shimmer.translationX = -shimmerWidth
+
+            ValueAnimator.ofFloat(
+                -shimmerWidth,
+                containerWidth
+            ).apply {
+                duration = 2000L
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = LinearInterpolator()
+
+                addUpdateListener { animation ->
+                    shimmer.translationX = animation.animatedValue as Float
+                }
+
+                start()
             }
-            animator.start()
         }
     }
 
