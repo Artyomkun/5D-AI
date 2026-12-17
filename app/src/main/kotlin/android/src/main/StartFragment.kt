@@ -1,6 +1,7 @@
 package android.src.main
 
-import android.graphics.drawable.AnimationDrawable
+import android.animation.LinearInterpolator
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -177,10 +178,22 @@ class StartFragment: Fragment() {
         outState.putString("pendingOtpEmail", pendingOtpEmail)
     }
 
-    /** Запуск анимации переливающегося градиента на кнопке «Войти» */
+    /** Плавное белое переливание (шеймер) поверх кнопки «Войти» слева направо */
     private fun startLoginShimmer() {
-        val animDrawable = btnLogin.background as? AnimationDrawable
-        animDrawable?.start()
+        val shimmer = view?.findViewById<View>(R.id.btnLoginShimmer) ?: return
+
+        shimmer.post {
+            val width = shimmer.width.toFloat()
+
+            val animator = ValueAnimator.ofFloat(-width, width)
+            animator.duration = 1500L
+            animator.repeatCount = ValueAnimator.INFINITE
+            animator.interpolator = LinearInterpolator()
+            animator.addUpdateListener { animation ->
+                shimmer.translationX = animation.animatedValue as Float
+            }
+            animator.start()
+        }
     }
 
     private fun showLoginOptions() {

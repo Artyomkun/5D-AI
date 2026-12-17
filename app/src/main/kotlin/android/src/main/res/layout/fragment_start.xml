@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#121212">
 
-    <!-- Кнопка входа — верхний правый угол, анимированный градиент на фоне -->
+    <!-- Кнопка входа — верхний правый угол, чёрная со скруглёнными углами -->
     <Button
         android:id="@+id/btnLogin"
         android:layout_width="wrap_content"
@@ -14,13 +14,25 @@
         android:text="Войти"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
-        android:background="@drawable/animated_white_shimmer"
+        android:background="@drawable/btn_black_rounded"
         android:paddingHorizontal="20dp"
         android:paddingVertical="8dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="70dp"
         android:layout_marginEnd="24dp" />
+
+    <!-- Белый блик — плавное переливание поверх кнопки «Войти» -->
+    <View
+        android:id="@+id/btnLoginShimmer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/shimmer_white_overlay"
+        android:translationX="-100dp"
+        app:layout_constraintTop_toTopOf="@id/btnLogin"
+        app:layout_constraintBottom_toBottomOf="@id/btnLogin"
+        app:layout_constraintStart_toStartOf="@id/btnLogin"
+        app:layout_constraintEnd_toEndOf="@id/btnLogin" />
 
     <!-- Кнопки OAuth 2.0 и почты — центрированы по вертикали в середине экрана -->
     <Button
