@@ -11,6 +11,7 @@
         android:id="@+id/btnLoginContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:clipChildren="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="70dp"
@@ -27,14 +28,13 @@
             android:paddingHorizontal="20dp"
             android:paddingVertical="8dp" />
 
-        <!-- Шеймер-переливание слева направо -->
+        <!-- Шеймер-переливание слева направо (строго на кнопке) -->
         <View
             android:id="@+id/btnLoginShimmer"
-            android:layout_width="160dp"
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_gravity="start|center_vertical"
             android:background="@drawable/shimmer_gradient"
-            android:translationX="-160dp" />
+            android:translationX="-100dp" />
     </FrameLayout>
 
     <!-- Кнопки OAuth 2.0 и почты — центрированы по вертикали в середине экрана -->
