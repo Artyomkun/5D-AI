@@ -181,9 +181,10 @@ class StartFragment: Fragment() {
     /** Анимация плавного переливания (шеймер) на кнопке «Войти» слева направо */
     private fun startLoginShimmer() {
         val shimmer = view?.findViewById<View>(R.id.btnLoginShimmer) ?: return
+        val container = view?.findViewById<View>(R.id.btnLoginContainer) ?: return
 
-        shimmer.post {
-            val width = shimmer.width.toFloat()
+        container.post {
+            val width = container.width.toFloat()
 
             val animator = ValueAnimator.ofFloat(-width, width)
             animator.duration = 1500L
