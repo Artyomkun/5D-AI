@@ -1,7 +1,7 @@
 package android.src.main
 
-import android.animation.LinearInterpolator
 import android.animation.ValueAnimator
+import android.view.animation.LinearInterpolator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
