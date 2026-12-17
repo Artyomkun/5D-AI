@@ -185,7 +185,8 @@ class StartFragment: Fragment() {
         shimmer.post {
             val width = shimmer.width.toFloat()
 
-            val animator = ValueAnimator.ofFloat(-width, width)
+            // Анимация от -width/2 до width/2 — блик остается внутри границ кнопки
+            val animator = ValueAnimator.ofFloat(-width / 2f, width / 2f)
             animator.duration = 1500L
             animator.repeatCount = ValueAnimator.INFINITE
             animator.interpolator = LinearInterpolator()
