@@ -1,5 +1,7 @@
 package android.src.main
 
+import android.animation.LinearInterpolator
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -69,6 +71,8 @@ class StartFragment: Fragment() {
         tvBackToEmail = view.findViewById(R.id.tvBackToEmail)
         etGuestMessage = view.findViewById(R.id.etGuestMessage)
         btnGuestSend = view.findViewById(R.id.btnGuestSend)
+
+        startLoginShimmer()
 
         btnLogin.setOnClickListener {
             showLoginOptions()
@@ -172,6 +176,27 @@ class StartFragment: Fragment() {
         outState.putBoolean("isOtpStage2", isOtpStage2)
         outState.putString("otpChallengeId", otpChallengeId)
         outState.putString("pendingOtpEmail", pendingOtpEmail)
+    }
+
+    /** Анимация плавного переливания (шеймер) на кнопке «Войти» слева направо */
+    private fun startLoginShimmer() {
+        val shimmer = view?.findViewById<View>(R.id.btnLoginShimmer) ?: return
+        val container = view?.findViewById<ViewGroup>(R.id.btnLoginContainer) ?: return
+
+        container.post {
+            val containerWidth = container.width.toFloat()
+            val shimmerWidth = shimmer.width.toFloat()
+
+            val animator = ValueAnimator.ofFloat(-shimmerWidth, containerWidth + shimmerWidth)
+            animator.duration = 1500L
+            animator.repeatCount = ValueAnimator.INFINITE
+            animator.interpolator = LinearInterpolator()
+            animator.addUpdateListener { animation ->
+                val value = animation.animatedValue as Float
+                shimmer.translationX = value
+            }
+            animator.start()
+        }
     }
 
     private fun showLoginOptions() {

@@ -6,21 +6,36 @@
     android:layout_height="match_parent"
     android:background="#121212">
 
-    <!-- Кнопка входа — верхний правый угол, скруглённая, чёрная -->
-    <Button
-        android:id="@+id/btnLogin"
+    <!-- Кнопка входа — верхний правый угол, скруглённая, чёрная, с анимацией переливания -->
+    <FrameLayout
+        android:id="@+id/btnLoginContainer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Войти"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:background="@drawable/btn_rounded_black"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="8dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="70dp"
-        android:layout_marginEnd="24dp" />
+        android:layout_marginEnd="24dp">
+
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Войти"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:background="@drawable/btn_rounded_black"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="8dp" />
+
+        <!-- Шеймер-переливание слева направо -->
+        <View
+            android:id="@+id/btnLoginShimmer"
+            android:layout_width="160dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/shimmer_gradient"
+            android:translationX="-160dp" />
+    </FrameLayout>
 
     <!-- Кнопки OAuth 2.0 и почты — центрированы по вертикали в середине экрана -->
     <Button
