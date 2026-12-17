@@ -22,17 +22,17 @@
         android:layout_marginTop="70dp"
         android:layout_marginEnd="24dp" />
 
-    <!-- Шеймер-переливание слева направо поверх кнопки «Войти» -->
+    <!-- Шеймер-переливание слева направо — такой же размер, как кнопка, строго поверх неё -->
     <View
         android:id="@+id/btnLoginShimmer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:background="@drawable/shimmer_gradient"
         android:translationX="-100dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="70dp"
-        android:layout_marginEnd="24dp" />
+        app:layout_constraintTop_toTopOf="@id/btnLogin"
+        app:layout_constraintBottom_toBottomOf="@id/btnLogin"
+        app:layout_constraintStart_toStartOf="@id/btnLogin"
+        app:layout_constraintEnd_toEndOf="@id/btnLogin" />
 
     <!-- Кнопки OAuth 2.0 и почты — центрированы по вертикали в середине экрана -->
     <Button
