@@ -12,8 +12,7 @@ class ChatListAdapter(
     private val onChatClick: (ChatSession) -> Unit,
     private val onNewChatClick: () -> Unit,
     private val onDeleteChat: (ChatSession) -> Unit
-) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-
+): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val sessions = mutableListOf<ChatSession>()
     private var selectedId: String? = null
 
@@ -24,7 +23,9 @@ class ChatListAdapter(
 
     inner class NewChatViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         init {
-            itemView.setOnClickListener { onNewChatClick() }
+            itemView.setOnClickListener { 
+                onNewChatClick() 
+            }
         }
     }
 
@@ -76,8 +77,8 @@ class ChatListAdapter(
             holder.chatTime.text = formatTime(session.timestamp)
 
             val isSelected = session.id == selectedId
-            holder.itemView.setBackgroundColor(if (isSelected) 0xFF1E1E1E.toInt() else 0xFF121212.toInt())
-            holder.chatTitle.setTextColor(if (isSelected) 0xFF1976D2.toInt() else 0xFFFFFFFF.toInt())
+            holder.itemView.setBackgroundColor(if (isSelected) 0xFF1F3A5F.toInt() else 0xFF1E1E1E.toInt())
+            holder.chatTitle.setTextColor(if (isSelected) 0xFFFFFFFF.toInt() else 0xFFBBBBBB.toInt())
         }
     }
 

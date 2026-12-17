@@ -5,40 +5,46 @@
     <Transition
         motion:constraintSetStart="@id/start"
         motion:constraintSetEnd="@id/end"
-        motion:duration="1000"
-        motion:autoTransition="animateToEnd" />
+        motion:duration="900" />
 
     <ConstraintSet android:id="@+id/start">
         <Constraint
             android:id="@+id/image"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             motion:layout_constraintStart_toStartOf="parent"
             motion:layout_constraintTop_toTopOf="parent"
-            android:layout_margin="16dp" />
+            android:layout_margin="16dp"
+            android:alpha="1" />
         <Constraint
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            motion:layout_constraintStart_toStartOf="parent"
-            motion:layout_constraintTop_toBottomOf="@id/image"
-            android:layout_margin="16dp" />
+            motion:layout_constraintStart_toEndOf="@id/image"
+            motion:layout_constraintTop_toTopOf="@id/image"
+            motion:layout_constraintBottom_toBottomOf="@id/image"
+            android:layout_marginStart="12dp"
+            android:alpha="1" />
     </ConstraintSet>
 
     <ConstraintSet android:id="@+id/end">
         <Constraint
             android:id="@+id/image"
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            motion:layout_constraintEnd_toEndOf="parent"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            motion:layout_constraintStart_toStartOf="parent"
             motion:layout_constraintTop_toTopOf="parent"
-            android:layout_margin="16dp" />
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="10dp"
+            android:alpha="1" />
         <Constraint
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            motion:layout_constraintEnd_toEndOf="parent"
-            motion:layout_constraintTop_toBottomOf="@id/image"
-            android:layout_margin="16dp" />
+            motion:layout_constraintStart_toEndOf="@id/image"
+            motion:layout_constraintTop_toTopOf="@id/image"
+            motion:layout_constraintBottom_toBottomOf="@id/image"
+            android:layout_marginStart="12dp"
+            android:alpha="0" />
     </ConstraintSet>
 </MotionScene>

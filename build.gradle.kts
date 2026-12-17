@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
     id("org.jetbrains.kotlin.plugin.serialization") version "2.5.0"
     id("org.owasp.dependencycheck") version "13.0.0"
     id("se.bjurr.gradle.update-versions") version "3.0.5"
@@ -36,6 +37,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+        val authBaseUrl = providers.gradleProperty("authBaseUrl").getOrElse("")
+        buildConfigField("String", "AUTH_BASE_URL", "\"$authBaseUrl\"")
     }
 
     buildTypes {
@@ -53,6 +56,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     sourceSets {
         sourceSets {
@@ -70,6 +74,9 @@ android {
             excludes += setOf(
                 "/META-INF/DEPENDENCIES",
                 "/META-INF/INDEX.LIST",
+                "META-INF/LICENSE.md",
+                "/META-INF/LICENSE.md",
+                "META-INF/NOTICE.md",
                 "/opennlp/tools/util/opennlp.version",
                 "/libsvm-copyright.txt"
             )
@@ -81,6 +88,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.googleid)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.datetime)
     implementation(libs.kotlinx.serialization.json)
@@ -111,6 +119,16 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.jakarta.mail)
+    implementation(libs.dnsjava)
+    implementation(libs.expectanim) {
+        exclude(group = "com.android.support")
+    }
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
     implementation(libs.caffeine)
     testImplementation(libs.kotlin.test.junit5)
     testImplementation(libs.junit.jupiter)
@@ -147,8 +165,7 @@ dependencyCheck {
     failBuildOnCVSS = 8.0f
     suppressionFile = file("config/dependency-check-suppressions.xml").absolutePath
     nvd {
-        datafeedUrl =
-            "https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz"
+        datafeedUrl = "https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz"
         apiKey = (localEnv["NVD_API_KEY"] ?: System.getenv("NVD_API_KEY"))
     }
     analyzers {

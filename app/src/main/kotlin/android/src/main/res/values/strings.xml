@@ -1,0 +1,9 @@
+<resources>
+    <string name="default_web_client_id">YOUR_GOOGLE_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+    <string name="google_sign_in_button">Войти через Google</string>
+    <string name="github_sign_in_button">Войти через GitHub</string>
+    <string name="login_button">Войти</string>
+    <string name="send_code_button">Отправить код</string>
+    <string name="verify_code_button">Войти</string>
+    <string name="guest_button">Продолжить как гость</string>
+</resources>

@@ -8,7 +8,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class ChatAdapter: RecyclerView.Adapter<ChatAdapter.ViewHolder>() {
-
     private val messages = mutableListOf<ChatMessage>()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -36,6 +35,14 @@ class ChatAdapter: RecyclerView.Adapter<ChatAdapter.ViewHolder>() {
     }
 
     fun getMessages(): List<ChatMessage> = messages
+
+    fun replaceMessage(position: Int, message: ChatMessage) {
+        if (position !in messages.indices) return
+        messages[position] = message
+        notifyItemChanged(position)
+    }
+
+    fun indexOfMessageId(id: String): Int = messages.indexOfFirst { it.id == id }
 
     @SuppressLint("NotifyDataSetChanged")
     fun clearMessages() {
