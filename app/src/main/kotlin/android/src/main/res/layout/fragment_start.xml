@@ -6,35 +6,33 @@
     android:layout_height="match_parent"
     android:background="#121212">
 
-    <!-- Кнопка входа с анимацией переливания поверх неё -->
-    <FrameLayout
-        android:id="@+id/btnLoginContainer"
+    <!-- Кнопка входа — верхний правый угол, скруглённая, чёрная -->
+    <Button
+        android:id="@+id/btnLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="Войти"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:background="@drawable/btn_rounded_black"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="70dp"
-        android:layout_marginEnd="24dp">
+        android:layout_marginEnd="24dp" />
 
-        <Button
-            android:id="@+id/btnLogin"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Войти"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:background="@drawable/btn_rounded_black"
-            android:paddingHorizontal="20dp"
-            android:paddingVertical="8dp" />
-
-        <!-- Шеймер-переливание слева направо — строго поверх кнопки -->
-        <View
-            android:id="@+id/btnLoginShimmer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/shimmer_gradient"
-            android:translationX="-100dp" />
-    </FrameLayout>
+    <!-- Шеймер-переливание слева направо — строго поверх кнопки «Войти», такой же размер -->
+    <View
+        android:id="@+id/btnLoginShimmer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/shimmer_gradient"
+        android:translationX="-100dp"
+        app:layout_constraintTop_toTopOf="@id/btnLogin"
+        app:layout_constraintBottom_toBottomOf="@id/btnLogin"
+        app:layout_constraintStart_toStartOf="@id/btnLogin"
+        app:layout_constraintEnd_toEndOf="@id/btnLogin" />
 
     <!-- Кнопки OAuth 2.0 и почты — центрированы по вертикали в середине экрана -->
     <Button
