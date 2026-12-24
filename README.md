@@ -17,7 +17,7 @@
 
 ```
 Kotlin/JVM (ядро, ML, MCP, автообновление)
-        │  JNI (bridge.dll)
+        │  JNI (bridge.so)
 Julia 1.12 (5D-нейросеть, Neural server, визуализация)
 ```
 

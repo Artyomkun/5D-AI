@@ -6,7 +6,7 @@
 ## Мост Kotlin ↔ Julia (Q1 2027 - Q2 2027)
 
 - [ ] Изоляция CI-раннера: Self-hosted Windows-раннер должен быть эфемерным (создается под задачу и удаляется после). Никакого доступа к внутренней сети или прод-секретам.
-- [ ] Подпись артефактов: Собранный bridge.dll должен подписываться в CI (например, через signtool), чтобы гарантировать, что он не был подменен.
+- [ ] Подпись артефактов: Собранный bridge.so должен подписываться в CI (например, через signtool), чтобы гарантировать, что он не был подменен.
 - [ ] ASan/UBSan: Сборка моста в режиме отладки с AddressSanitizer и UndefinedBehaviorSanitizer для отлова утечек памяти и ошибок в C++.
 - [ ] Fuzzing: Использовать AFL++ или libFuzzer для фаззинга входных данных, передаваемых через мост (JNI <=> jlcxx), чтобы исключить падения из-за некорректных структур.
 - [ ] Мониторинг JNI: Логирование времени вызовов JNI и размера передаваемых данных (для выявления аномалий).
@@ -76,7 +76,7 @@
 
 > Реализация агента, награды и обновления политики описана в блоке «Собственный DL-движок (Kotlin)» — здесь выбрана библиотека и среда, там — как именно агент строится.
 
-- [ ] Выбор библиотеки: Использовать готовый движок (например, RL4J от DeepLearning4J или PyTorch Java через биндинги).
+- [ ] Выбор библиотеки: Использовать готовый движок (например, RL4J от DeepLearning4J).
 - [ ] Контракт среды: Описать интерфейс reset/step/reward для взаимодействия готового движка с твоим кодом.
 - [ ] Среда RouterPolicyEnv: Настроить среду, где RL-агент учится выбирать эксперта (модель) для конкретного запроса на основе награды (качество/скорость).
 - [ ] RewardModel: Настроить функцию награды на базе твоего верификатора (какой ответ лучше).
@@ -164,7 +164,7 @@
 - ✅ Метрики: `logMetric(runId, key, value, ts, step)`, история — `getMetricHistory`. (Q4 2026)
 - ✅ Артефакты: `logArtifact(s)` → веса `MammoeCheckpoint` в artifact store. (Q4 2026)
 - ✅ Теги прогона: `setTag` / `setExperimentTag` (`git_commit`, `dataset_hash`, `seed`, `base_model`). (Q4 2026)
-- ✅ Tracking URI и auth (`org.mlflow.tracking.creds`), конфиг `MAMMOE_MLFLOW_URI`. (Q4 2026)
+- ✅ Tracking URI и auth (`org.mlflow.tracking.creds`), конфиг `MLFLOW_URI`. (Q4 2026)
 - [ ] Julia-сторона пишет прогоны в тот же tracking через REST (`HTTP.jl` + `JSON3.jl`). (Q1 2027)
 - [ ] Регистрация модели (Ops): `registered-models/create` + `model-versions/create` — в Java-клиенте этих методов нет, зовём REST (OkHttp/Jackson). (Q1 2027)
 - [ ] Ops: стадии версии `None|Staging|Production|Archived` — `model-versions/transition-stage`. (Q1 2027)
@@ -202,10 +202,10 @@
 
 ## Build, Release & Infra
 
-- [ ] `buildBridge` Exec-таск → `bridge.dll` в артефакт. (Q1 2027)
+- [ ] `buildBridge` Exec-таск → `bridge.so` в артефакт. (Q1 2027)
 - ✅ CI: build + test + dependency-check + сборка моста. (Q4 2026)
 - [ ] CI: прогон Julia-тестов (`Trainer.jl`, `Trainer`/GAN smoke). (Q1 2027)
-- [ ] Dockerfile (Windows-контейнер): Julia runtime + JVM + `bridge.dll` + ROCm/HIP SDK. (Q1 2027)
+- [ ] Dockerfile (Ubuntu-контейнер): Julia runtime + JVM + `bridge.so` + ROCm/HIP SDK. (Q1 2027)
 - [ ] IaC: Terraform/OpenTofu. (Q2 2027)
 - [ ] GitOps: Argo CD + Helm. (Q2 2027)
 - [ ] Prometheus + Grafana + Loki. (Q2 2027)
@@ -225,11 +225,11 @@
 
 - ✅ Dev: 1–2× AMD Radeon 7700S, Windows 11 + ROCm/HIP SDK — сборка `bridge.dll` (MSVC), обучение и инференс на GPU. (Q4 2026)
 - ✅ Тулчейн: Windows 11 + JDK 25 + Julia 1.12.7 + MSVC + ROCm/HIP SDK (скрипт setup). (Q4 2026)
-- [ ] Прогон моста и Julia-тестов на Windows (self-hosted runner). (Q1 2027)
+- [ ~ ] Прогон моста и Julia-тестов на Windows (self-hosted runner). (Q1 2027) (процессе, дополнительно перевожу на Ubuntu 24.04, для совместимости QEMU Android-эмулятора)
 
-### Prod (Kubernetes, Windows-узлы)
+### Prod (Kubernetes, Ubuntu-узлы)
 
-- [ ] k8s-кластер с Windows worker-нодами (Windows-контейнеры) + ROCm/HIP SDK в образе. (Q1 2027)
+- [ ] k8s-кластер с Ubuntu-узлами: 1-2 worker-нодами + ROCm/HIP SDK в образе. (Q1 2027)
 - [ ] Node-pool инференса: AMD Radeon Pro W7900 (48 ГБ) / Instinct MI210 (64 ГБ HBM2e). (Q1 2027)
 - [ ] Node-pool обучения: AMD Instinct MI250X (128 ГБ) / MI300X (192 ГБ HBM3). (Q2 2027)
 - [ ] Хранилище артефактов: MLflow artifact store + MinIO/S3. (Q1 2027)
