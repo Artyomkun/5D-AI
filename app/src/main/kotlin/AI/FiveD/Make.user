@@ -1,0 +1,16 @@
+ANDROID_NDK_ROOT ?= $(HOME)/Android/Sdk/ndk/android-ndk-r30-restored/android-ndk-r30
+
+ANDROID_ABI      := arm64-v8a
+ANDROID_API      := 26
+
+ANDROID_TARGET   := aarch64-linux-android
+ANDROID_HOST     := aarch64-linux-android
+
+ANDROID_TOOLCHAIN := $(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/bin
+
+ANDROID_CC       := $(ANDROID_TOOLCHAIN)/$(ANDROID_TARGET)$(ANDROID_API)-clang
+ANDROID_CXX      := $(ANDROID_TOOLCHAIN)/$(ANDROID_TARGET)$(ANDROID_API)-clang++
+ANDROID_AR       := $(ANDROID_TOOLCHAIN)/llvm-ar
+ANDROID_RANLIB   := $(ANDROID_TOOLCHAIN)/llvm-ranlib
+ANDROID_STRIP    := $(ANDROID_TOOLCHAIN)/llvm-strip
+ANDROID_SYSROOT  := $(ANDROID_TOOLCHAIN)/../sysroot
