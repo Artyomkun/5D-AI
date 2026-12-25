@@ -2,7 +2,7 @@ module NeuralServer
 
 using Sockets
 using HTTP
-using JSON3
+using JSON
 using Dates
 using Random
 
@@ -160,7 +160,7 @@ function start_server(server::HighPerformanceNeuralServer)
     HTTP.serve("0.0.0.0", server.port) do req
         server.connectionCounter += 1
         response = process_request(server, req.target)
-        HTTP.Response(200, ["Content-Type" => "application/json"], JSON3.write(response))
+        HTTP.Response(200, ["Content-Type" => "application/json"], JSON.write(response))
     end
 end
 

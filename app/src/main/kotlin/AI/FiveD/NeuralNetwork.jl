@@ -3,7 +3,7 @@ module NeuralNetwork
 using Dates
 using Random
 using HTTP
-using JSON3
+using JSON
 
 mutable struct Neuron5D
     x::Float64
@@ -120,7 +120,7 @@ function send_neuron_to_high_performance_server(neuron::Neuron5D)
                 "timestamp" => string(Dates.now()),
             )
 
-            body = JSON3.write(neuron_data)
+            body = JSON.write(neuron_data)
 
             response = HTTP.post(
                 "$neural_server_url/neural/add",

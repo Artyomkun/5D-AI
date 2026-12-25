@@ -165,7 +165,7 @@
 - ✅ Артефакты: `logArtifact(s)` → веса `MammoeCheckpoint` в artifact store. (Q4 2026)
 - ✅ Теги прогона: `setTag` / `setExperimentTag` (`git_commit`, `dataset_hash`, `seed`, `base_model`). (Q4 2026)
 - ✅ Tracking URI и auth (`org.mlflow.tracking.creds`), конфиг `MLFLOW_URI`. (Q4 2026)
-- [ ] Julia-сторона пишет прогоны в тот же tracking через REST (`HTTP.jl` + `JSON3.jl`). (Q1 2027)
+- [ ] Julia-сторона пишет прогоны в тот же tracking через REST (`HTTP.jl` + `JSON.jl`). (Q1 2027)
 - [ ] Регистрация модели (Ops): `registered-models/create` + `model-versions/create` — в Java-клиенте этих методов нет, зовём REST (OkHttp/Jackson). (Q1 2027)
 - [ ] Ops: стадии версии `None|Staging|Production|Archived` — `model-versions/transition-stage`. (Q1 2027)
 - [ ] Ops: алиасы версий (`champion`/`challenger`) — `registered-models/set-alias`. (Q1 2027)

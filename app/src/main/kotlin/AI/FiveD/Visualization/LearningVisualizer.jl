@@ -1,7 +1,7 @@
 module LearningVisualizer
 
 using Dates
-using JSON3
+using JSON
 
 struct DataStats
     total_samples::Int
@@ -75,7 +75,7 @@ function load_reports(v::DataVisualizer)::Vector{DataReport}
     reports = DataReport[]
     for file in files
         try
-            data = JSON3.read(read(file, String), DataReport)
+            data = JSON.read(read(file, String), DataReport)
             push!(reports, data)
         catch e
             @error "Failed to load or parse report $file" exception = e
