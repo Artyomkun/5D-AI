@@ -55,6 +55,7 @@ app/src/main/resources
 
 # Bridge dependency
 app/src/main/kotlin/AI/Core/bridge/libcxxwrap-julia
+app/src/main/kotlin/AI/Core/bridge/julia-1.13.4-android
 
 # Envoiments
 .env
