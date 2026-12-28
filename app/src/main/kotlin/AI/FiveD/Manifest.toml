@@ -2,14 +2,14 @@
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "17a077a9726ec044c66780ac0b1e47ab2b97b4ce"
+project_hash = "6dbb68dfd63875e8559de7a4ba798a6fb0c13dfc"
 
 [[deps.ADTypes]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "629de23e1c16911b439dabd2303c08af9575b226"
+git-tree-sha1 = "638d5d2fa3d2daaf8c4fce91b728f488b8321ba0"
 registries = "General"
 uuid = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
-version = "1.24.0"
+version = "1.25.1"
 weakdeps = ["ChainRulesCore", "ConstructionBase", "EnzymeCore"]
 
     [deps.ADTypes.extensions]
@@ -37,10 +37,10 @@ version = "0.4.5"
 
 [[deps.AcceleratedKernels]]
 deps = ["Adapt", "ArgCheck", "Atomix", "GPUArraysCore", "KernelAbstractions", "KernelInterface", "LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "d1afab66958605a60193d1e0924ba4accf1d2a3c"
+git-tree-sha1 = "bef26331b91b5b00d74f79bf4b1a9b2aa10c4206"
 registries = "General"
 uuid = "6a4ca0a5-0e36-4168-a932-d9be78d558f1"
-version = "0.5.15"
+version = "0.5.16"
 
     [deps.AcceleratedKernels.extensions]
     AMDGPUExt = "AMDGPU"
@@ -260,10 +260,10 @@ version = "0.1.6"
 
 [[deps.Bzip2_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
-git-tree-sha1 = "4d0b66ab0ba8ed6fccfd82631775b22fc1f6823a"
+git-tree-sha1 = "55ec717e96f2198bdc7b46a82cee80437526ae84"
 registries = "General"
 uuid = "6e34b625-4abd-537c-b88f-471c36dfa7a0"
-version = "1.0.10"
+version = "1.0.11"
 
 [[deps.CEnum]]
 git-tree-sha1 = "389ad5c84de1ae7cf0e28e381131c98ea87d54fc"
@@ -319,10 +319,10 @@ version = "1.74.15"
 
 [[deps.ChainRulesCore]]
 deps = ["LinearAlgebra"]
-git-tree-sha1 = "030ee8cc3fefa2ce97061a469bc15154c45e93a4"
+git-tree-sha1 = "553c4221f4381dab5de5eb3baf9047eed3292582"
 registries = "General"
 uuid = "d360d2e6-b24c-11e9-a2a3-2a2ae2dbcce4"
-version = "1.26.10"
+version = "1.27.1"
 weakdeps = ["SparseArrays"]
 
     [deps.ChainRulesCore.extensions]
@@ -357,10 +357,10 @@ version = "0.1.13"
 
 [[deps.Clustering]]
 deps = ["Distances", "LinearAlgebra", "NearestNeighbors", "Printf", "Random", "SparseArrays", "Statistics", "StatsBase"]
-git-tree-sha1 = "3e22db924e2945282e70c33b75d4dde8bfa44c94"
+git-tree-sha1 = "fbe15b2ef6c50fe5ddedbf69a1fc811c88da2124"
 registries = "General"
 uuid = "aaaa29a8-35af-508c-8bc3-b662a17a0fe5"
-version = "0.15.8"
+version = "0.15.9"
 
 [[deps.CodeTracking]]
 deps = ["InteractiveUtils", "REPL", "UUIDs"]
@@ -438,10 +438,10 @@ version = "0.3.1"
 
 [[deps.CommonWorldInvalidations]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "7c4ea0adfb7238bf4678aa36325863fab6163f6f"
+git-tree-sha1 = "f04d13a8f9bfbb670c46bfe66d2af051d79f16a0"
 registries = "General"
 uuid = "f70d9fcc-98c5-4d4a-abd7-e4cdeebd8ca8"
-version = "1.2.2"
+version = "1.2.3"
 
 [[deps.Compat]]
 deps = ["TOML", "UUIDs"]
@@ -602,10 +602,10 @@ version = "1.1.0"
 
 [[deps.DiffRules]]
 deps = ["IrrationalConstants", "LogExpFunctions", "NaNMath", "Random", "SpecialFunctions"]
-git-tree-sha1 = "6a4a3d254ca35fe9b35e456c66589228514d6a01"
+git-tree-sha1 = "b01a2fc5a3eded561ebf5c48d1ba002e229757e5"
 registries = "General"
 uuid = "b552c78f-8df3-52c6-915a-8e097449b14b"
-version = "1.18.0"
+version = "1.18.1"
 
 [[deps.DimensionalData]]
 deps = ["ConstructionBase", "DataAPI", "Dates", "Extents", "Interfaces", "IntervalSets", "InvertedIndices", "IteratorInterfaceExtensions", "LinearAlgebra", "OrderedCollections", "PrecompileTools", "Random", "Statistics", "TableTraits", "Tables"]
@@ -707,10 +707,10 @@ uuid = "4e289a0a-7415-4d19-859d-a7e5c4648b56"
 version = "1.0.7"
 
 [[deps.EnzymeCore]]
-git-tree-sha1 = "a12513057c360295fea8996b8fcca89f4e004275"
+git-tree-sha1 = "4579d3de201dfe09ff967abfe37a3820e52c315a"
 registries = "General"
 uuid = "f151be2c-9106-41f4-ab19-57ee4f262869"
-version = "0.8.29"
+version = "0.8.31"
 weakdeps = ["Adapt", "ChainRulesCore"]
 
     [deps.EnzymeCore.extensions]
@@ -726,10 +726,10 @@ version = "0.0.20230411+1"
 
 [[deps.ExactPredicates]]
 deps = ["IntervalArithmetic", "Random", "StaticArrays"]
-git-tree-sha1 = "83231673ea4d3d6008ac74dc5079e77ab2209d8f"
+git-tree-sha1 = "2224eaa9f258af75efecd184242a745db6425a43"
 registries = "General"
 uuid = "429591f6-91af-11e9-00e2-59fbe8cec110"
-version = "2.2.9"
+version = "2.3.0"
 
 [[deps.Expat_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -847,10 +847,10 @@ version = "0.9.0"
 
 [[deps.FilePathsBase]]
 deps = ["Compat", "Dates"]
-git-tree-sha1 = "3bab2c5aa25e7840a4b065805c0cdfc01f3068d2"
+git-tree-sha1 = "1127138be4906b9db67c48daee31237296f9d442"
 registries = "General"
 uuid = "48062228-2e41-5def-b9a4-89aafe57970f"
-version = "0.9.24"
+version = "0.9.25"
 weakdeps = ["Mmap", "Test"]
 
     [deps.FilePathsBase.extensions]
@@ -875,6 +875,12 @@ weakdeps = ["PDMats", "SparseArrays", "StaticArrays", "Statistics"]
     FillArraysStaticArraysExt = "StaticArrays"
     FillArraysStatisticsExt = "Statistics"
 
+[[deps.FiveD]]
+deps = ["BSON", "CxxWrap", "Dates", "DimensionalData", "Flux", "GraphRecipes", "HTTP", "ImageCore", "Images", "Interpolations", "JSON", "LinearAlgebra", "Logging", "Makie", "NNlib", "NetworkLayout", "Plots", "ProgressMeter", "Random", "Statistics", "TensorOperations"]
+path = "."
+uuid = "382ef882-fd3d-52ad-83b1-e9b4ca843d09"
+version = "0.1.0"
+
 [[deps.FixedPointNumbers]]
 deps = ["Random", "Statistics"]
 git-tree-sha1 = "59af96b98217c6ef4ae0dfe065ac7c20831d1a84"
@@ -884,10 +890,10 @@ version = "0.8.6"
 
 [[deps.Flux]]
 deps = ["ADTypes", "Adapt", "BFloat16s", "ChainRulesCore", "Compat", "EnzymeCore", "Functors", "GPUArrays", "LinearAlgebra", "MLCore", "MLDataDevices", "MLUtils", "MacroTools", "NNlib", "OneHotArrays", "Optimisers", "PrecompileTools", "Preferences", "ProgressLogging", "Random", "Reexport", "Setfield", "SparseArrays", "SpecialFunctions", "Statistics", "Zygote"]
-git-tree-sha1 = "f421b3483628137b4570ffe098192838e29a4167"
+git-tree-sha1 = "92f57a928e654b233861bc3063502b3b057a605c"
 registries = "General"
 uuid = "587475ba-b771-5e3f-ad9e-33799f191a9c"
-version = "0.16.16"
+version = "0.16.17"
 
     [deps.Flux.extensions]
     FluxAMDGPUExt = "AMDGPU"
@@ -926,10 +932,10 @@ version = "1.3.7"
 
 [[deps.ForwardDiff]]
 deps = ["CommonSubexpressions", "DiffResults", "DiffRules", "LinearAlgebra", "LogExpFunctions", "NaNMath", "Preferences", "Printf", "Random", "SpecialFunctions"]
-git-tree-sha1 = "a6fec1fb7a2cebfa203852419f4f7bdd3f9a8b38"
+git-tree-sha1 = "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10"
 registries = "General"
 uuid = "f6369f11-7733-5829-9624-2563aa707210"
-version = "1.5.0"
+version = "1.5.1"
 weakdeps = ["StaticArrays"]
 
     [deps.ForwardDiff.extensions]
@@ -984,10 +990,10 @@ version = "3.5.1+0"
 
 [[deps.GPUArrays]]
 deps = ["AcceleratedKernels", "Adapt", "GPUArraysCore", "KernelAbstractions", "KernelInterface", "LLVM", "LinearAlgebra", "Printf", "Random", "Reexport", "ScopedValues", "Serialization", "SparseArrays"]
-git-tree-sha1 = "45096ee50f7667f3863857a59eb238786f6acb0d"
+git-tree-sha1 = "63a127983b6fc56c54553f7349e02a2f6d16e6fe"
 registries = "General"
 uuid = "0c68f7d7-f131-5f86-a1c3-88cf8149b2d7"
-version = "12.4.0"
+version = "12.5.0"
 weakdeps = ["JLD2", "Statistics"]
 
     [deps.GPUArrays.extensions]
@@ -1002,11 +1008,11 @@ uuid = "46192b85-c4d5-4398-a991-12ede77f4527"
 version = "0.2.2"
 
 [[deps.GPUCompiler]]
-deps = ["CompilerCaching", "ExprTools", "InteractiveUtils", "LLVM", "Libdl", "Logging", "PrecompileTools", "Preferences", "REPL", "ScopedValues", "TOML", "Tracy", "UUIDs", "tree_sitter_gcn_jll", "tree_sitter_llvm_jll", "tree_sitter_ptx_jll", "tree_sitter_spirv_jll"]
-git-tree-sha1 = "eee8d7640bdb6547f6cce66a5fec1faf6c3f1165"
+deps = ["CompilerCaching", "ExprTools", "GPUToolbox", "InteractiveUtils", "JuliaIR", "LLVM", "LLVMGPU_jll", "Libdl", "Logging", "PrecompileTools", "Preferences", "REPL", "ScopedValues", "TOML", "Tracy", "UUIDs", "tree_sitter_gcn_jll", "tree_sitter_llvm_jll", "tree_sitter_ptx_jll", "tree_sitter_spirv_jll"]
+git-tree-sha1 = "d4a32d91ca480406872afb6f26fd6054b70dd39e"
 registries = "General"
 uuid = "61eb1bfa-7361-4325-ad38-22787b887f55"
-version = "2.26.0"
+version = "2.33.1"
 
     [deps.GPUCompiler.extensions]
     CthulhuExt = "Cthulhu"
@@ -1024,17 +1030,17 @@ version = "2.26.0"
 
 [[deps.GPUToolbox]]
 deps = ["Random"]
-git-tree-sha1 = "cebc12ae025327d721dbde7e7891c69a0df168a7"
+git-tree-sha1 = "87e4bf440399b1c4d82941806671fb273c96129c"
 registries = "General"
 uuid = "096a3bc2-3ced-46d0-87f4-dd12716f4bfc"
-version = "3.9.0"
+version = "3.11.0"
 
 [[deps.GR]]
 deps = ["Artifacts", "Base64", "DelimitedFiles", "Downloads", "GR_jll", "JSON", "Libdl", "LinearAlgebra", "Preferences", "Printf", "Qt6Wayland_jll", "Random", "Serialization", "Sockets", "TOML", "Tar", "Test", "p7zip_jll"]
-git-tree-sha1 = "4d777f73c46b46b8b5276206059cf8a195499314"
+git-tree-sha1 = "f184d31b6aa803986fee9e984022624a35892c62"
 registries = "General"
 uuid = "28b8d3ca-fb5f-59d9-8090-bfdbd6d07a71"
-version = "0.73.27"
+version = "0.73.30"
 
     [deps.GR.extensions]
     IJuliaExt = "IJulia"
@@ -1044,17 +1050,17 @@ version = "0.73.27"
 
 [[deps.GR_jll]]
 deps = ["Artifacts", "Bzip2_jll", "Cairo_jll", "FFMPEG_jll", "Fontconfig_jll", "FreeType2_jll", "GLFW_jll", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Libtiff_jll", "Pixman_jll", "Qt6Base_jll", "Zlib_jll", "libpng_jll"]
-git-tree-sha1 = "f8eb8f7ba13ea75083531647fc8faeda8d541f07"
+git-tree-sha1 = "15dffa4d54661c42dfd709cdf3cc738ad6631b9e"
 registries = "General"
 uuid = "d2c73de3-f751-5644-a686-071e5b155ba9"
-version = "0.73.27+0"
+version = "0.73.30+0"
 
 [[deps.Gamma]]
 deps = ["LogExpFunctions"]
-git-tree-sha1 = "462ab5e6578928370f632705e96af82f6c1c09a1"
+git-tree-sha1 = "03533a5f60c8592bc2c9d116350a3625d74dadc1"
 registries = "General"
 uuid = "a0844989-3bd2-4988-8bea-c9407ab0941b"
-version = "1.2.1"
+version = "1.2.2"
 
 [[deps.GeometryBasics]]
 deps = ["EarCut_jll", "LinearAlgebra", "PrecompileTools", "Random", "StaticArrays"]
@@ -1103,10 +1109,10 @@ version = "6.1.3+0"
 
 [[deps.Glib_jll]]
 deps = ["Artifacts", "GettextRuntime_jll", "JLLWrappers", "Libdl", "Libffi_jll", "Libiconv_jll", "Libmount_jll", "PCRE2_jll", "Zlib_jll"]
-git-tree-sha1 = "1638fea231fe18a947dcbf007ce4975ffd2ef3aa"
+git-tree-sha1 = "7c974f765a6f6d013e22769fc39492625b4dc10d"
 registries = "General"
 uuid = "7746bdde-850d-59dc-9ae8-88ece973131d"
-version = "2.90.2+0"
+version = "2.90.3+0"
 
 [[deps.GraphRecipes]]
 deps = ["AbstractTrees", "GeometryTypes", "Graphs", "InteractiveUtils", "Interpolations", "LinearAlgebra", "NaNMath", "NetworkLayout", "PlotUtils", "RecipesBase", "SparseArrays", "Statistics"]
@@ -1149,10 +1155,10 @@ version = "0.11.3"
 
 [[deps.HTTP]]
 deps = ["Base64", "CodecZlib", "Dates", "EnumX", "Logging", "PrecompileTools", "Random", "Reseau", "SHA", "TranscodingStreams", "URIs", "UUIDs", "Zlib_jll"]
-git-tree-sha1 = "1dadb5219f16dcca04c9eff1191f52dab9f1b882"
+git-tree-sha1 = "7963b98f0b1245eda5ca7c2905af73767b52edba"
 registries = "General"
 uuid = "cd3eb016-35fb-5094-929b-558a96fad6f3"
-version = "2.17.1"
+version = "2.18.0"
 
 [[deps.HarfBuzz_jll]]
 deps = ["Artifacts", "Cairo_jll", "Fontconfig_jll", "FreeType2_jll", "Glib_jll", "Graphite2_jll", "JLLWrappers", "Libdl", "Libffi_jll"]
@@ -1207,10 +1213,10 @@ version = "0.3.31"
 
 [[deps.IRTools]]
 deps = ["InteractiveUtils", "MacroTools"]
-git-tree-sha1 = "eb7dbaba9b60b122c6526b369291695d25e4128a"
+git-tree-sha1 = "5bf21b51342e814fdcca77468f9c2809efffa0f8"
 registries = "General"
 uuid = "7869d1d1-7146-5819-86e3-90919afe41df"
-version = "0.4.25"
+version = "0.4.27"
 
 [[deps.IfElse]]
 git-tree-sha1 = "debdd00ffef04665ccbb3e150747a77560e8fad1"
@@ -1290,10 +1296,10 @@ version = "1.4.2"
 
 [[deps.ImageMagick_jll]]
 deps = ["Artifacts", "Bzip2_jll", "FFTW_jll", "Ghostscript_jll", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Libtiff_jll", "OpenJpeg_jll", "Zlib_jll", "Zstd_jll", "libpng_jll", "libwebp_jll", "libzip_jll"]
-git-tree-sha1 = "4bdf33b7baed304dd208ea2d370771867d9fa5cf"
+git-tree-sha1 = "d1d21e32ceb12c091024f6f9cca07e10cbd8496f"
 registries = "General"
 uuid = "c73af94c-d91f-53ed-93a7-00f77d67a9d7"
-version = "7.1.2039+0"
+version = "7.1.2040+0"
 
 [[deps.ImageMetadata]]
 deps = ["AxisArrays", "ImageAxes", "ImageBase", "ImageCore"]
@@ -1407,11 +1413,11 @@ weakdeps = ["ForwardDiff", "Unitful"]
     InterpolationsUnitfulExt = "Unitful"
 
 [[deps.IntervalArithmetic]]
-deps = ["CRlibm", "CoreMath", "MacroTools", "OpenBLASConsistentFPCSR_jll", "Printf", "Random", "RoundingEmulator"]
-git-tree-sha1 = "b731f8bd40983d4e2ae6d3e73b6e8fbab272949e"
+deps = ["CRlibm", "CoreMath", "MacroTools", "OpenBLASConsistentFPCSR_jll", "Random", "RoundingEmulator"]
+git-tree-sha1 = "ca1546781af3cc191aaecdc3ff448e835554f72e"
 registries = "General"
 uuid = "d1acc4aa-44c8-5952-acd4-ba5d80a2a253"
-version = "1.0.14"
+version = "1.0.16"
 
     [deps.IntervalArithmetic.extensions]
     IntervalArithmeticArblibExt = "Arblib"
@@ -1492,10 +1498,10 @@ version = "1.0.0"
 
 [[deps.JLD2]]
 deps = ["ChunkCodecCore", "ChunkCodecLibZlib", "ChunkCodecLibZstd", "FileIO", "MacroTools", "Mmap", "OrderedCollections", "PrecompileTools", "ScopedValues"]
-git-tree-sha1 = "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d"
+git-tree-sha1 = "1f4b56dfc4b7f9cf4828bcc46ab58fdca4a1a0f6"
 registries = "General"
 uuid = "033835bb-8acc-5ee8-8aae-3f567f8a3819"
-version = "0.6.7"
+version = "0.6.8"
 weakdeps = ["UnPack"]
 
     [deps.JLD2.extensions]
@@ -1517,10 +1523,10 @@ version = "1.8.0"
 
 [[deps.JSON]]
 deps = ["Dates", "Logging", "Parsers", "PrecompileTools", "StructUtils", "UUIDs", "Unicode"]
-git-tree-sha1 = "06d90f699285d055e34f0b014636a75a17ff2252"
+git-tree-sha1 = "4cd7f6d1d468bbc41941a25015962e4d6a7f0442"
 registries = "General"
 uuid = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
-version = "1.13.4"
+version = "1.14.0"
 
     [deps.JSON.extensions]
     JSONArrowExt = ["ArrowTypes"]
@@ -1538,11 +1544,18 @@ uuid = "b835a17e-a41a-41e7-81f0-2f016b05efe0"
 version = "0.1.6"
 
 [[deps.JpegTurbo_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "e06b451acfb1c6fa5ea753b5042207226271f455"
+deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
+git-tree-sha1 = "0853ba3eb77ef3747a5d38f9e910ef8e6011bd88"
 registries = "General"
 uuid = "aacddb02-875f-59d6-b918-886e6ef4fbf8"
-version = "3.2.1+0"
+version = "3.2.2"
+
+[[deps.JuliaIR]]
+deps = ["InteractiveUtils", "LLVM", "PrecompileTools"]
+git-tree-sha1 = "2b66965cb937de357ef8ac28ad2567e106f0810e"
+registries = "General"
+uuid = "3913dba9-7ba9-44aa-bf76-1cfa3b3073b1"
+version = "0.4.0"
 
 [[deps.JuliaSyntaxHighlighting]]
 deps = ["StyledStrings"]
@@ -1551,10 +1564,10 @@ version = "1.12.0"
 
 [[deps.KernelAbstractions]]
 deps = ["Adapt", "Atomix", "GPUCompiler", "GPUToolbox", "KernelInterface", "LLVM", "MacroTools", "PrecompileTools", "Printf", "Random", "Random123", "RandomNumbers", "SPIRVIntrinsics", "SPIRV_LLVM_Backend_jll", "SPIRV_Tools_jll", "StaticArraysCore", "ThreadTeams", "UnsafeAtomics", "pocl_standalone_jll"]
-git-tree-sha1 = "737d16154be7fc32fa7209b574a3a96cd075e3e5"
+git-tree-sha1 = "67b0e7ebf42ac05422d95773a563ac880f1b3743"
 registries = "General"
 uuid = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
-version = "0.10.9"
+version = "0.10.10"
 
     [deps.KernelAbstractions.extensions]
     AMDGPUExt = "AMDGPU"
@@ -1582,45 +1595,49 @@ uuid = "5ab0869b-81aa-558d-bb23-cbf5423bbe9b"
 version = "0.6.13"
 
 [[deps.KernelInterface]]
-git-tree-sha1 = "186547df6de1058ff20eef84c9aeb41368a18d6e"
+git-tree-sha1 = "7db88b19789c9fab6b4e3c7c58ef913012ffd8cf"
 registries = "General"
 uuid = "4ee993da-d684-4d17-a7dd-4e58e78d92bf"
-version = "0.4.7"
+version = "0.5.0"
 
 [[deps.LAME_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "059aabebaa7c82ccb853dd4a0ee9d17796f7e1bc"
+deps = ["Artifacts", "LazyJLLWrappers", "Libdl", "mpg123_jll"]
+git-tree-sha1 = "a3ed447e7065d2860d1db8f8f2c16458e71b7c8a"
 registries = "General"
 uuid = "c1c5ebd0-6772-5130-a774-d5fcae4a789d"
-version = "3.100.3+0"
+version = "4.1.0"
 
 [[deps.LERC_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "6d7c65411dda4bfa0beb7490476122b4f805cf31"
+deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
+git-tree-sha1 = "ecb9fa57cbe5b2be60d908c00825e1c725ecfe35"
 registries = "General"
 uuid = "88015f11-f218-50d7-93a8-a6af411a945d"
-version = "4.3.0+0"
+version = "4.3.1"
 
 [[deps.LLVM]]
 deps = ["CEnum", "LLVMExtra_jll", "Libdl", "PrecompileTools", "Preferences", "Printf", "ScopedValues", "Unicode"]
-git-tree-sha1 = "f24ddf2a17dbc03897733b912895b9f7ab8ded1b"
+git-tree-sha1 = "29063576c2a0e3fb08ab8e80064020b651ef517c"
 registries = "General"
 uuid = "929cbde3-209d-540e-8aea-75f648917ca0"
-version = "10.8.3"
+version = "10.14.1"
+weakdeps = ["BFloat16s", "LLVMGPU_jll"]
 
     [deps.LLVM.extensions]
     BFloat16sExt = "BFloat16s"
 
-    [deps.LLVM.weakdeps]
-    BFloat16s = "ab4f0b2a-ad5b-11e8-123f-65d77653426b"
-    LLVMGPU_jll = "a5c41ef1-0fc2-5e62-838b-0d6f5f7d5115"
-
 [[deps.LLVMExtra_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "TOML"]
-git-tree-sha1 = "3fb7b7a73ff49f9c3820b536949c5bdaf7b807da"
+git-tree-sha1 = "3947838924cb6298caf1998fadf052583e1cb622"
 registries = "General"
 uuid = "dad2f222-ce93-54a1-a47d-0025e8a3acab"
-version = "0.0.61+0"
+version = "0.0.62+0"
+
+[[deps.LLVMGPU_jll]]
+deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
+git-tree-sha1 = "e4c6ed18b697dee2535ff4c24c0bcf55fa746ee9"
+registries = "General"
+uuid = "a5c41ef1-0fc2-5e62-838b-0d6f5f7d5115"
+version = "1.6.1+0"
 
 [[deps.LLVMOpenMP_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1631,10 +1648,10 @@ version = "23.1.1+0"
 
 [[deps.LMDB]]
 deps = ["CEnum", "LMDB_jll"]
-git-tree-sha1 = "84e5cba87693714bfd67f589a91f24a996ff3e69"
+git-tree-sha1 = "e0458fb636498ce6b14ca34a646885afac53c7e8"
 registries = "General"
 uuid = "11f193de-5e89-5f17-923a-7d207d56daf9"
-version = "3.0.1"
+version = "3.0.2"
 
 [[deps.LMDB_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1748,17 +1765,17 @@ version = "3.4.7+0"
 
 [[deps.Libglvnd_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll", "Xorg_libXext_jll"]
-git-tree-sha1 = "d36c21b9e7c172a44a10484125024495e2625ac0"
+git-tree-sha1 = "7d92ef565f56395eaacab00a76578d234521abc4"
 registries = "General"
 uuid = "7e76a0d4-f3c7-5321-8279-8d96eeed0f29"
-version = "1.7.1+1"
+version = "1.7.2+0"
 
 [[deps.Libiconv_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
-git-tree-sha1 = "7b395350a0ba7cf31fd533af9f59ebc8eb144e08"
+git-tree-sha1 = "a31ee5d986bf94461853b5b06edffa2b3c1ac9a3"
 registries = "General"
 uuid = "94ce4f54-9a6c-5748-9c1c-f9c7231a4531"
-version = "1.18.1"
+version = "1.18.2"
 
 [[deps.Libmount_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1816,10 +1833,10 @@ version = "1.11.0"
 
 [[deps.LoopVectorization]]
 deps = ["ArrayInterface", "CPUSummary", "CloseOpenIntervals", "DocStringExtensions", "HostCPUFeatures", "IfElse", "LayoutPointers", "LinearAlgebra", "OffsetArrays", "PolyesterWeave", "PrecompileTools", "SIMDTypes", "SLEEFPirates", "Static", "StaticArrayInterface", "ThreadingUtilities", "UnPack", "VectorizationBase"]
-git-tree-sha1 = "601fbca43b01121626e25c084dce417f6bb8a4b3"
+git-tree-sha1 = "3627968da65a48b2c70eef960b8e14d41e875d9b"
 registries = "General"
 uuid = "bdcacae8-1622-11e9-2a5c-532679323890"
-version = "0.12.176"
+version = "0.12.178"
 weakdeps = ["ChainRulesCore", "ForwardDiff", "NNlib", "SpecialFunctions"]
 
     [deps.LoopVectorization.extensions]
@@ -1898,10 +1915,10 @@ version = "1.18.2"
 
 [[deps.MLUtils]]
 deps = ["ChainRulesCore", "CodeTracking", "Compat", "DataAPI", "Distributed", "InteractiveUtils", "MLCore", "Mmap", "NNlib", "PrecompileTools", "Random", "SimpleTraits", "Statistics", "StatsBase", "Tables"]
-git-tree-sha1 = "b587a36489183490ff956f4d4225311a353c164a"
+git-tree-sha1 = "c7f57c6774050ae0d868a63115c02f1c8851f7ab"
 registries = "General"
 uuid = "f1d291b0-491e-4a28-83b9-f70985020b54"
-version = "0.4.16"
+version = "0.4.17"
 
 [[deps.MacroTools]]
 git-tree-sha1 = "8411b920f59d8c0e5bab56748e0619275dc13bbb"
@@ -1983,10 +2000,10 @@ version = "2026.11.5"
 
 [[deps.MuladdMacro]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "283bf85d4a767481dd924dff0eee1735e95f449e"
+git-tree-sha1 = "81e6a9b435b0559b8ef7b817181c2a2abe1bb24a"
 registries = "General"
 uuid = "46d2c3a1-f734-5fdb-9937-b9b9aeba4221"
-version = "0.2.7"
+version = "0.2.8"
 
 [[deps.NNlib]]
 deps = ["Adapt", "Atomix", "BFloat16s", "ChainRulesCore", "GPUArraysCore", "KernelAbstractions", "LinearAlgebra", "PrecompileTools", "Random", "ScopedValues", "Statistics"]
@@ -2022,10 +2039,14 @@ version = "0.9.62"
 
 [[deps.NaNMath]]
 deps = ["OpenLibm_jll"]
-git-tree-sha1 = "676c0f1c1c34224d6869675047a54b42fdc7b8c5"
+git-tree-sha1 = "d11a866698b49e2f1e7dd718621d0fb82e338b42"
 registries = "General"
 uuid = "77ba4419-2d1f-58cd-9bb1-8ffee604a2e3"
-version = "1.1.5"
+version = "1.2.0"
+weakdeps = ["ChainRulesCore"]
+
+    [deps.NaNMath.extensions]
+    ChainRulesCoreExt = "ChainRulesCore"
 
 [[deps.NearestNeighbors]]
 deps = ["AbstractTrees", "Distances", "StaticArrays"]
@@ -2057,10 +2078,10 @@ uuid = "ca575930-c2e3-43a9-ace4-1e988b2c1908"
 version = "1.3.0"
 
 [[deps.Observables]]
-git-tree-sha1 = "7438a59546cf62428fc9d1bc94729146d37a7225"
+git-tree-sha1 = "551d007e8d27a8e08387f19b3a9a8631a58c7b71"
 registries = "General"
 uuid = "510215fc-4207-5dde-b226-833fc4488ee2"
-version = "0.5.5"
+version = "0.5.7"
 
 [[deps.OffsetArrays]]
 git-tree-sha1 = "750d0f2b5aac238d50dfee5f7a44fae3175a3305"
@@ -2145,10 +2166,10 @@ version = "0.5.6+0"
 
 [[deps.Optimisers]]
 deps = ["ChainRulesCore", "Compat", "ConstructionBase", "Functors", "LinearAlgebra", "Random", "Statistics"]
-git-tree-sha1 = "d884228e71dbfc2cbf60f902922e1d43686aabc2"
+git-tree-sha1 = "0943ea6193be62c3dbb744c5ff834e86ea81f767"
 registries = "General"
 uuid = "3bd65402-5787-11e9-1adc-39752487f4e2"
-version = "0.4.13"
+version = "0.4.14"
 
     [deps.Optimisers.extensions]
     OptimisersAdaptExt = ["Adapt"]
@@ -2224,10 +2245,10 @@ version = "0.5.12"
 
 [[deps.Pango_jll]]
 deps = ["Artifacts", "Cairo_jll", "Fontconfig_jll", "FreeType2_jll", "FriBidi_jll", "Glib_jll", "HarfBuzz_jll", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "1912a9f1b9ca55005b03ba075f8e19993583e237"
+git-tree-sha1 = "6c490af1fdadf975983184d5d6d6daea61acd830"
 registries = "General"
 uuid = "36c8627f-9965-5494-a995-c6b170f724f3"
-version = "1.58.2+0"
+version = "1.58.3+0"
 
 [[deps.Parameters]]
 deps = ["OrderedCollections", "UnPack"]
@@ -2237,11 +2258,11 @@ uuid = "d96e819e-fc66-5662-9728-84c9c7592b0a"
 version = "0.12.3"
 
 [[deps.Parsers]]
-deps = ["Dates", "PrecompileTools", "UUIDs"]
-git-tree-sha1 = "2facd7b5863092567d54590997caf8f6db8e0b1e"
+deps = ["Dates", "PrecompileTools"]
+git-tree-sha1 = "e5ae52d1f4f19a9591d615cb0f1ef8d415b40933"
 registries = "General"
 uuid = "69de0a69-1ddd-5017-9359-2bf0b02dc9f0"
-version = "2.8.11"
+version = "3.0.6"
 
 [[deps.Pixman_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "LLVMOpenMP_jll", "Libdl"]
@@ -2282,10 +2303,10 @@ version = "1.5.1"
 
 [[deps.Plots]]
 deps = ["Base64", "Contour", "Dates", "Downloads", "FFMPEG", "GR", "JLFzf", "JSON", "LaTeXStrings", "Latexify", "LinearAlgebra", "Measures", "NaNMath", "Pkg", "PlotThemes", "PlotUtils", "PrecompileTools", "Printf", "REPL", "Random", "RecipesBase", "RecipesPipeline", "Reexport", "RelocatableFolders", "Requires", "Scratch", "Showoff", "SparseArrays", "Statistics", "StatsBase", "TOML", "UUIDs", "UnicodeFun", "Unzip"]
-git-tree-sha1 = "349d120e656ed21af02f039e350ae387a2a0417e"
+git-tree-sha1 = "3182a9ea8ef8d9f8849f1d0bd2f77af43db746e1"
 registries = "General"
 uuid = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
-version = "1.41.10"
+version = "1.41.11"
 
     [deps.Plots.extensions]
     FileIOExt = "FileIO"
@@ -2542,10 +2563,10 @@ version = "1.3.1"
 
 [[deps.Reseau]]
 deps = ["NetworkOptions", "OpenSSL_jll", "PrecompileTools", "Random", "SHA"]
-git-tree-sha1 = "3c0e6b275d112195668a5abd2d97093f9e0b1757"
+git-tree-sha1 = "51587177282880c73639c156f2d61763dc145d44"
 registries = "General"
 uuid = "802f3686-a58f-41ce-bb0c-3c43c75bba36"
-version = "1.7.2"
+version = "1.7.4"
 
 [[deps.Rmath]]
 deps = ["Random", "Rmath_jll"]
@@ -2563,10 +2584,10 @@ version = "0.5.2+0"
 
 [[deps.Roots]]
 deps = ["Accessors", "CommonSolve", "Printf"]
-git-tree-sha1 = "527efb2e4173311676bf3b2d603ba88d9f0f19c0"
+git-tree-sha1 = "81bca0c354cad72c2f6ddf6c57ef7f968ee2e80f"
 registries = "General"
 uuid = "f2b01f46-fcfa-551c-844a-d8ac1e96c665"
-version = "3.0.16"
+version = "3.0.18"
 
     [deps.Roots.extensions]
     RootsChainRulesCoreExt = "ChainRulesCore"
@@ -2596,10 +2617,10 @@ weakdeps = ["RecipesBase"]
     RotationsRecipesBaseExt = "RecipesBase"
 
 [[deps.RoundingEmulator]]
-git-tree-sha1 = "40b9edad2e5287e05bd413a38f61a8ff55b9557b"
+git-tree-sha1 = "cbc2829132f8f893f865312d6c738abf8ffca5ab"
 registries = "General"
 uuid = "5eaf0fd0-dfba-4ccb-bf02-d820a40db705"
-version = "0.2.1"
+version = "0.2.2"
 
 [[deps.SHA]]
 uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
@@ -2607,10 +2628,10 @@ version = "1.0.0"
 
 [[deps.SIMD]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "0651e0ac84b2027c5f227c058d37f81b5be373bd"
+git-tree-sha1 = "1c56173c95e282e9d4150d66b0d43479e44367ad"
 registries = "General"
 uuid = "fdea26ae-647d-5447-a871-4b548cad5224"
-version = "3.8.2"
+version = "3.10.1"
 
 [[deps.SIMDTypes]]
 git-tree-sha1 = "330289636fb8107c5f32088d2741e9fd7a061a5c"
@@ -2661,10 +2682,10 @@ version = "2025.4.0+0"
 
 [[deps.SciMLPublic]]
 deps = ["PrecompileTools"]
-git-tree-sha1 = "74685afb51732a464fbce79a72708f7c4203ceb7"
+git-tree-sha1 = "d61f5b53292beb784e1e720fe370f7df2d921e18"
 registries = "General"
 uuid = "431bcebd-1456-4ced-9d72-93c2757fff0b"
-version = "1.3.0"
+version = "1.3.1"
 
 [[deps.ScopedValues]]
 deps = ["HashArrayMappedTries", "Logging"]
@@ -2693,10 +2714,10 @@ version = "1.2.0"
 
 [[deps.ShaderAbstractions]]
 deps = ["ColorTypes", "FixedPointNumbers", "GeometryBasics", "LinearAlgebra", "Observables", "StaticArrays"]
-git-tree-sha1 = "57aa595158717ef165e6f5ab639fe2e3178c0a2b"
+git-tree-sha1 = "abc9b6d2b0f87775335cb901ef8068073832cd5c"
 registries = "General"
 uuid = "65257c39-d410-5151-9873-9b3e5be5013e"
-version = "0.5.1"
+version = "0.5.2"
 
 [[deps.SharedArrays]]
 deps = ["Distributed", "Mmap", "Random", "Serialization"]
@@ -2733,10 +2754,10 @@ version = "1.7.0"
 
 [[deps.Sixel]]
 deps = ["Dates", "FileIO", "ImageCore", "IndirectArrays", "OffsetArrays", "REPL", "libsixel_jll"]
-git-tree-sha1 = "2c79185e5261b159474903598c571ddd9f12ff7b"
+git-tree-sha1 = "d5cc0d293be7ec08616e7940b37d7463cbb05732"
 registries = "General"
 uuid = "45858cf5-a6b0-47a3-bbea-62219f50df47"
-version = "0.1.6"
+version = "0.1.7"
 
 [[deps.Sockets]]
 uuid = "6462fe0b-24de-5631-8697-dd941f90decc"
@@ -2781,10 +2802,10 @@ version = "0.1.2"
 
 [[deps.Static]]
 deps = ["CommonWorldInvalidations", "IfElse", "PrecompileTools", "SciMLPublic"]
-git-tree-sha1 = "474a5283ad435618090122872eea6a8165ea6bcf"
+git-tree-sha1 = "92ea95a62a47c542a6712cbd43bc5c88d558ad30"
 registries = "General"
 uuid = "aedffcd0-7271-4cad-89d0-dc628f76c6d3"
-version = "1.4.6"
+version = "1.4.7"
 
 [[deps.StaticArrayInterface]]
 deps = ["ArrayInterface", "Compat", "IfElse", "LinearAlgebra", "PrecompileTools", "SciMLPublic", "Static"]
@@ -2855,20 +2876,14 @@ weakdeps = ["ChainRulesCore", "InverseFunctions"]
 
 [[deps.Strided]]
 deps = ["LinearAlgebra", "PrecompileTools", "StridedViews", "TupleTools"]
-git-tree-sha1 = "2eaafa5321ea145357a705a8f4973c61e206fe31"
+git-tree-sha1 = "d39b6849935ff314333a090765b64a1ea2882496"
 registries = "General"
 uuid = "5e0ebb24-38b0-5f93-81fe-25c709ecae67"
-version = "2.6.7"
+version = "2.7.3"
+weakdeps = ["GPUArrays"]
 
     [deps.Strided.extensions]
-    StridedAMDGPUExt = ["AMDGPU", "GPUArrays"]
     StridedGPUArraysExt = "GPUArrays"
-    StridedcuBLASExt = ["GPUArrays", "cuBLAS"]
-
-    [deps.Strided.weakdeps]
-    AMDGPU = "21141c5a-9bdb-4563-92ae-f87d6854732e"
-    GPUArrays = "0c68f7d7-f131-5f86-a1c3-88cf8149b2d7"
-    cuBLAS = "182d3088-87b7-4494-8cad-fc6afaa545bc"
 
 [[deps.StridedViews]]
 deps = ["LinearAlgebra", "PrecompileTools"]
@@ -2897,10 +2912,10 @@ version = "0.5.8"
 
 [[deps.StructArrays]]
 deps = ["ConstructionBase", "DataAPI", "Tables"]
-git-tree-sha1 = "4daaddbe37aa80b4551bf7c56adf53e7cfcdf35a"
+git-tree-sha1 = "991e1707f2480103934b68046f0f6d826b744e7e"
 registries = "General"
 uuid = "09ab397b-f2b6-538f-b94a-2f83cf4a842a"
-version = "0.7.4"
+version = "0.7.5"
 weakdeps = ["Adapt", "GPUArraysCore", "KernelAbstractions", "LinearAlgebra", "SparseArrays", "StaticArrays"]
 
     [deps.StructArrays.extensions]
@@ -2910,13 +2925,6 @@ weakdeps = ["Adapt", "GPUArraysCore", "KernelAbstractions", "LinearAlgebra", "Sp
     LinearAlgebraExt = "LinearAlgebra"
     SparseArraysExt = "SparseArrays"
     StaticArraysExt = "StaticArrays"
-
-[[deps.StructTypes]]
-deps = ["Dates", "UUIDs"]
-git-tree-sha1 = "fd6a55e88450cb4256e49103a5a243f065c7b781"
-registries = "General"
-uuid = "856f2bd8-1eba-4b0a-8007-ebc267875bd4"
-version = "1.11.1"
 
 [[deps.StructUtils]]
 deps = ["Dates", "UUIDs"]
@@ -2987,10 +2995,10 @@ version = "0.1.1"
 
 [[deps.TensorOperations]]
 deps = ["LRUCache", "LinearAlgebra", "PackageExtensionCompat", "PrecompileTools", "Preferences", "PtrArrays", "Strided", "StridedViews", "TupleTools", "VectorInterface"]
-git-tree-sha1 = "8ebecdeacbaae886863949d56c8e5bb92a18a3ba"
+git-tree-sha1 = "97af0521057238749ba930ad731cfbf73f34a505"
 registries = "General"
 uuid = "6aa20fa7-93e2-5fca-9bc0-fbd0db3c71a2"
-version = "5.8.5"
+version = "5.8.6"
 
     [deps.TensorOperations.extensions]
     TensorOperationsAMDGPUExt = "AMDGPU"
@@ -3023,10 +3031,10 @@ version = "1.11.0"
 
 [[deps.ThreadTeams]]
 deps = ["ScopedValues"]
-git-tree-sha1 = "8c7b37db670022a04816602587e99f27ee321f40"
+git-tree-sha1 = "e30136923f19aef37ef20b640c20548127d337d2"
 registries = "General"
 uuid = "100744f9-5cbb-42a9-938e-f15a20f71997"
-version = "2.0.0"
+version = "2.0.1"
 weakdeps = ["EnzymeCore"]
 
     [deps.ThreadTeams.extensions]
@@ -3034,10 +3042,10 @@ weakdeps = ["EnzymeCore"]
 
 [[deps.ThreadingUtilities]]
 deps = ["ManualMemory"]
-git-tree-sha1 = "e12924c87b5476110130841e973ba9b9f20ae599"
+git-tree-sha1 = "c8fd9f72a3be12aa7d9757173934d4045eec82fc"
 registries = "General"
 uuid = "8290d209-cae3-49c0-8002-c8c24d57dab5"
-version = "0.5.7"
+version = "0.5.8"
 
 [[deps.TiffImages]]
 deps = ["CodecZstd", "ColorTypes", "DataStructures", "DocStringExtensions", "FileIO", "FixedPointNumbers", "IndirectArrays", "Inflate", "Mmap", "OffsetArrays", "PkgVersion", "PrecompileTools", "ProgressMeter", "SIMD", "UUIDs"]
@@ -3086,10 +3094,10 @@ version = "1.6.2"
 
 [[deps.URIs]]
 deps = ["Serialization"]
-git-tree-sha1 = "eb3b85ca904a1d1647b15acc091b113b8874b648"
+git-tree-sha1 = "ee4b889033ad0f46b3f32b0f43dd3609494beaed"
 registries = "General"
 uuid = "5c2747f8-b7ea-4ff2-ba2e-563bfd36b1d4"
-version = "1.7.3"
+version = "1.8.0"
 
 [[deps.UUIDs]]
 deps = ["Random", "SHA"]
@@ -3202,10 +3210,10 @@ version = "1.1.0"
 
 [[deps.XML2_jll]]
 deps = ["Artifacts", "LazyJLLWrappers", "Libdl", "Libiconv_jll", "Zlib_jll"]
-git-tree-sha1 = "23e76d5b9bfd8d95f4b33eab4ce964e724ce8534"
+git-tree-sha1 = "2b6474aa6394836121fa58dc6244fd909b695a94"
 registries = "General"
 uuid = "02c8fc9c-b97f-50b9-bbe4-9be30ff0a78a"
-version = "2.15.6"
+version = "2.15.7"
 
 [[deps.XZ_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -3300,10 +3308,10 @@ version = "0.9.13+0"
 
 [[deps.Xorg_libpciaccess_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "58972370b81423fc546c56a60ed1a009450177c3"
+git-tree-sha1 = "7d187cdd221c689cdac5021493600f0d4646a2bf"
 registries = "General"
 uuid = "a65dc6b1-eb27-53a1-bb3e-dea574b5389e"
-version = "0.19.0+0"
+version = "0.19.1+0"
 
 [[deps.Xorg_libxcb_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXau_jll", "Xorg_libXdmcp_jll"]
@@ -3394,16 +3402,17 @@ version = "1.5.7+1"
 
 [[deps.Zygote]]
 deps = ["AbstractFFTs", "ChainRules", "ChainRulesCore", "DiffRules", "Distributed", "FillArrays", "ForwardDiff", "GPUArraysCore", "IRTools", "InteractiveUtils", "LinearAlgebra", "LogExpFunctions", "MacroTools", "NaNMath", "PrecompileTools", "Random", "SparseArrays", "SpecialFunctions", "Statistics", "ZygoteRules"]
-git-tree-sha1 = "7e3bb117aa08ce173ed3b09b399e17bc4f8b9701"
+git-tree-sha1 = "8637df654d9c0b4248f328071184f8f18061b378"
 registries = "General"
 uuid = "e88e6eb3-aa80-5325-afca-941959d7151f"
-version = "0.7.22"
+version = "0.7.25"
 
     [deps.Zygote.extensions]
     ZygoteAtomExt = "Atom"
     ZygoteCUDAExt = "CUDA"
     ZygoteColorsExt = "Colors"
     ZygoteDistancesExt = "Distances"
+    ZygoteNNlibExt = "NNlib"
     ZygoteTrackerExt = "Tracker"
 
     [deps.Zygote.weakdeps]
@@ -3411,6 +3420,7 @@ version = "0.7.22"
     CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
     Colors = "5ae59095-9a9b-59fe-a467-6f913c188581"
     Distances = "b4f34e82-e78d-54a5-968a-f98e89d6e8f7"
+    NNlib = "872c559c-99b0-510c-b3b7-b6c96a88d5cd"
     Tracker = "9f7883ad-71c0-57eb-9f7f-b5c9e6d3789c"
 
 [[deps.ZygoteRules]]
@@ -3551,6 +3561,13 @@ registries = "General"
 uuid = "337d8026-41b4-5cde-a456-74a10e5b31d1"
 version = "1.12.1+0"
 
+[[deps.mpg123_jll]]
+deps = ["Artifacts", "LazyJLLWrappers", "Libdl"]
+git-tree-sha1 = "6ba307937e0ec95521aeea5492083e0e7b8fa5c1"
+registries = "General"
+uuid = "3205ef68-7822-558b-ad0d-1b4740f12437"
+version = "1.34.0"
+
 [[deps.mtdev_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
 git-tree-sha1 = "b4d631fd51f2e9cdd93724ae25b2efc198b059b1"
@@ -3577,10 +3594,10 @@ version = "17.8.5+0"
 
 [[deps.pocl_standalone_jll]]
 deps = ["Artifacts", "Hwloc_jll", "JLLWrappers", "Libdl", "SLEEF_jll", "Zstd_jll"]
-git-tree-sha1 = "810c85e4c782dabe1f43cc43e3b9961265194d4d"
+git-tree-sha1 = "a52806989f33fbed293838b8291c484563b7a892"
 registries = "General"
 uuid = "54f56a70-6062-5590-a942-1226658f6c83"
-version = "7.2.3+9"
+version = "7.2.3+10"
 
 [[deps.tree_sitter_gcn_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]

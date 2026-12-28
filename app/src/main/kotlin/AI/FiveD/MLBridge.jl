@@ -10,6 +10,6 @@ function __init__()
     @initcxx
 end
 
-export init_jvm, ml_predict, ml_learn
+export ml_predict, ml_learn, export_weights
 
 end # module MLBridge

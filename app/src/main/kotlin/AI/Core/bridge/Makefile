@@ -1,52 +1,48 @@
-# Makefile для моста Kotlin ↔ Julia через JNI + jlcxx (MSVC cl.exe)
+# Makefile для моста Kotlin ↔ Julia через JNI + jlcxx (Android NDK / Clang)
 
-# Пути
-JLCXX_DIR   = libcxxwrap-julia
-JLCXX_INC   = $(JLCXX_DIR)/include
-JLCXX_BUILD = $(JLCXX_DIR)/build/Release
+ANDROID_NDK_ROOT ?= $(HOME)/Android/Sdk/ndk/android-ndk-r30-restored/android-ndk-r30
+TOOLCHAIN_BIN    = $(ANDROID_NDK_ROOT)/toolchains/llvm/prebuilt/linux-x86_64/bin
+
+# Целевая платформа
+ANDROID_TRIPLE   = aarch64-linux-android
+ANDROID_API      = 26
+
+# Компилятор
+CXX              = $(TOOLCHAIN_BIN)/$(ANDROID_TRIPLE)$(ANDROID_API)-clang++
 
 # Julia
-JULIA_HOME  = C:/Users/selem/.julia/juliaup/julia-1.13.1+0.x64.w64.mingw32
-JULIA_INC   = $(JULIA_HOME)/include/julia
-JULIA_LIB   = $(JULIA_HOME)/lib
+JULIA_HOME       = /home/selem/.julia/juliaup/julia-1.13.4+0.x64.linux.gnu
+JULIA_INC        = $(JULIA_HOME)/include/julia
+JULIA_LIB        = $(JULIA_HOME)/lib
 
-# JDK (JNI)
-JAVA_HOME    = C:/Program Files/Zulu/zulu-21
-JNI_INC      = "$(JAVA_HOME)/include"
-JNI_INC_WIN  = "$(JAVA_HOME)/include/win32"
-JNI_LIB      = "$(JAVA_HOME)/lib"
+# jlcxx
+JLCXX_DIR        = libcxxwrap-julia
+JLCXX_INC        = $(JLCXX_DIR)/include
+JLCXX_LIB        = $(JLCXX_DIR)/build/lib
 
-# MSVC
-MSVC_ROOT   = C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025
-MSVC_INC    = $(MSVC_ROOT)/include
-MSVC_LIB    = $(MSVC_ROOT)/lib/x64
-WINSDK_VER  = 10.0.26100.0
-WINSDK_ROOT = C:/Program Files (x86)/Windows Kits/10
-WINSDK_INC  = $(WINSDK_ROOT)/include/$(WINSDK_VER)
-WINSDK_LIB  = $(WINSDK_ROOT)/lib/$(WINSDK_VER)
+# JDK
+JAVA_HOME		 = /usr/lib/jvm/zulu-25
+JNI_INC          = $(JAVA_HOME)/include
+JNI_INC_LINUX    = $(JAVA_HOME)/include/linux
 
-# Компилятор MSVC
-CXX         = $(MSVC_ROOT)/bin/Hostx64/x64/cl.exe
-CXXFLAGS    = /std:c++20 /EHsc /O2 /MD /nologo
-INCLUDES    = /I"$(JLCXX_INC)" /I"$(JULIA_INC)" /I"$(JNI_INC)" /I"$(JNI_INC_WIN)" /I"$(MSVC_INC)" /I"$(WINSDK_INC)/ucrt" /I"$(WINSDK_INC)/um" /I"$(WINSDK_INC)/shared"
-LIBPATHS    = /LIBPATH:"$(JLCXX_BUILD)" /LIBPATH:"$(JULIA_LIB)" /LIBPATH:"$(JNI_LIB)" /LIBPATH:"$(MSVC_LIB)" /LIBPATH:"$(WINSDK_LIB)/um/x64" /LIBPATH:"$(WINSDK_LIB)/ucrt/x64"
+# Флаги компиляции
+CXXFLAGS         = -std=c++20 -O2 -fPIC -Wall
+INCLUDES         = -I$(JLCXX_INC) -I$(JULIA_INC) -I$(JNI_INC) -I$(JNI_INC_LINUX)
+LDFLAGS          = -L$(JULIA_LIB) -L$(JLCXX_LIB) -ljulia -lcxxwrap_julia
 
 # Цель
-BUILD_DIR = build
-TARGET    = $(BUILD_DIR)/bridge.dll
+BUILD_DIR        = build
+TARGET           = $(BUILD_DIR)/libbridge.so
 
 all: $(TARGET)
 
-$(TARGET): bridge.cpp 
-	@if not exist $(BUILD_DIR) mkdir $(BUILD_DIR)
-	$(CXX) $(CXXFLAGS) $(INCLUDES) /LD bridge.cpp \
-		/Fo:$(BUILD_DIR)/ \
-		/link $(LIBPATHS) cxxwrap_julia.lib libjulia.dll.a jvm.lib \
-		/OUT:$(TARGET) \
-		/PDB:$(BUILD_DIR)/bridge.pdb \
-		/IMPLIB:$(BUILD_DIR)/bridge.lib
+$(TARGET): bridge.cpp
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(INCLUDES) -shared bridge.cpp \
+		-o $(TARGET) \
+		$(LDFLAGS)
 
 clean:
-	del /Q *.obj *.dll *.lib *.exp 2>nul || exit 0
+	rm -rf $(BUILD_DIR)
 
 .PHONY: all clean

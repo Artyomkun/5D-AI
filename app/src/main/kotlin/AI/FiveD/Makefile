@@ -1,4 +1,3 @@
-
 # Android ARM64 cross-compilation (WSL / Linux)
 
 ANDROID_NDK_ROOT ?= $(HOME)/Android/Sdk/ndk/android-ndk-r30-restored/android-ndk-r30

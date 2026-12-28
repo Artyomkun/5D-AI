@@ -1,209 +1,470 @@
 #include "jlcxx/jlcxx.hpp"
 #include "jlcxx/functions.hpp"
 #include <jni.h>
+#include <julia.h>
 #include <string>
 #include <stdexcept>
-#include <vector>
+#include <mutex>
 
 static JavaVM* g_jvm = nullptr;
-static JNIEnv* g_env = nullptr;
-static std::vector<std::string> g_vm_option_strings;
-static std::vector<JavaVMOption> g_vm_options;
+static jclass g_ml_models_class = nullptr;
+static jmethodID g_predict_method = nullptr;
+static jmethodID g_learn_method = nullptr;
+static jmethodID g_export_weights_method = nullptr;
+static std::mutex g_julia_mutex;
+static bool g_julia_initialized = false;
 
-static JNIEnv* get_env() {
-    if (!g_jvm) throw std::runtime_error("JVM not initialized");
-    JNIEnv* env = nullptr;
-    jint res = g_jvm->GetEnv((void**)&env, JNI_VERSION_1_8);
-    if (res == JNI_EDETACHED) {
-        if (g_jvm->AttachCurrentThread((void**)&env, nullptr) != JNI_OK) {
-            throw std::runtime_error("Failed to attach thread to JVM");
+class ScopedJNIEnv {
+public:
+    ScopedJNIEnv() {
+        if (!g_jvm) {
+            throw std::runtime_error("Android JVM is not available");
+        }
+
+        jint status = g_jvm->GetEnv(
+            reinterpret_cast<void**>(&env_),
+            JNI_VERSION_1_6
+        );
+
+        if (status == JNI_OK) {
+            return;
+        }
+
+        if (status != JNI_EDETACHED) {
+            throw std::runtime_error("GetEnv failed");
+        }
+
+        if (g_jvm->AttachCurrentThread(&env_, nullptr) != JNI_OK) {
+            throw std::runtime_error("AttachCurrentThread failed");
+        }
+
+        attached_ = true;
+    }
+
+    ~ScopedJNIEnv() {
+        if (attached_ && g_jvm) {
+            g_jvm->DetachCurrentThread();
         }
     }
-    if (!env) throw std::runtime_error("JNIEnv is null");
-    return env;
-}
 
-static void init_jvm(const std::string& classpath) {
-    if (g_jvm) return;
+    ScopedJNIEnv(const ScopedJNIEnv&) = delete;
+    ScopedJNIEnv& operator=(const ScopedJNIEnv&) = delete;
 
-    g_vm_option_strings.clear();
-    g_vm_option_strings.push_back("-Djava.class.path=" + classpath);
-    g_vm_option_strings.push_back("-Xmx2G");
-    g_vm_option_strings.push_back("--add-opens=java.base/java.lang=ALL-UNNAMED");
-
-    g_vm_options.clear();
-    for (auto& s : g_vm_option_strings) {
-        g_vm_options.push_back({ const_cast<char*>(s.c_str()), nullptr });
+    JNIEnv* get() const {
+        return env_;
     }
 
-    JavaVMInitArgs vm_args;
-    vm_args.version = JNI_VERSION_1_8;
-    vm_args.nOptions = static_cast<jint>(g_vm_options.size());
-    vm_args.options = g_vm_options.data();
-    vm_args.ignoreUnrecognized = JNI_FALSE;
+private:
+    JNIEnv* env_ = nullptr;
+    bool attached_ = false;
+};
 
-    jint res = JNI_CreateJavaVM(&g_jvm, (void**)&g_env, &vm_args);
-    if (res != JNI_OK) throw std::runtime_error("Failed to create JVM");
-}
+template<typename T>
+class LocalRef {
+public:
+    LocalRef(JNIEnv* env, T ref)
+        : env_(env), ref_(ref) {}
 
-static std::string ml_predict(const std::string& model_name, const std::string& input) {
-    JNIEnv* env = get_env();
-
-    jclass cls = env->FindClass("AI/ML/MLModels");
-    if (!cls) throw std::runtime_error("Class AI.ML.MLModels not found");
-
-    jmethodID mid = env->GetStaticMethodID(
-        cls, "predict", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
-    if (!mid) throw std::runtime_error("Method predict not found");
-
-    jstring j_model = env->NewStringUTF(model_name.c_str());
-    jstring j_input = env->NewStringUTF(input.c_str());
-
-    jstring j_result = (jstring)env->CallStaticObjectMethod(cls, mid, j_model, j_input);
-
-    if (env->ExceptionCheck()) {
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-        env->DeleteLocalRef(j_model);
-        env->DeleteLocalRef(j_input);
-        throw std::runtime_error("Java exception in ml_predict");
+    ~LocalRef() {
+        if (ref_) {
+            env_->DeleteLocalRef(ref_);
+        }
     }
 
-    const char* utf = env->GetStringUTFChars(j_result, nullptr);
-    std::string result(utf);
-    env->ReleaseStringUTFChars(j_result, utf);
+    LocalRef(const LocalRef&) = delete;
+    LocalRef& operator=(const LocalRef&) = delete;
 
-    env->DeleteLocalRef(j_model);
-    env->DeleteLocalRef(j_input);
-    env->DeleteLocalRef(j_result);
+    T get() const {
+        return ref_;
+    }
+
+private:
+    JNIEnv* env_;
+    T ref_;
+};
+
+class UtfChars {
+public:
+    UtfChars(JNIEnv* env, jstring value)
+        : env_(env), value_(value) {
+
+        if (!value_) {
+            throw std::runtime_error("Java string is null");
+        }
+
+        chars_ = env_->GetStringUTFChars(value_, nullptr);
+
+        if (!chars_) {
+            throw std::runtime_error("GetStringUTFChars failed");
+        }
+    }
+
+    ~UtfChars() {
+        if (chars_) {
+            env_->ReleaseStringUTFChars(value_, chars_);
+        }
+    }
+
+    UtfChars(const UtfChars&) = delete;
+    UtfChars& operator=(const UtfChars&) = delete;
+
+    std::string str() const {
+        return std::string(chars_);
+    }
+
+private:
+    JNIEnv* env_;
+    jstring value_;
+    const char* chars_ = nullptr;
+};
+
+static std::string java_to_string(JNIEnv* env, jstring value) {
+    UtfChars chars(env, value);
+    return chars.str();
+}
+
+static jstring string_to_java(JNIEnv* env, const std::string& value) {
+    jstring result = env->NewStringUTF(value.c_str());
+
+    if (!result) {
+        throw std::runtime_error("NewStringUTF failed");
+    }
 
     return result;
 }
 
-static void ml_learn(const std::string& topic, const std::string& information) {
-    JNIEnv* env = get_env();
-
-    jclass cls = env->FindClass("AI/ML/MLModels");
-    if (!cls) throw std::runtime_error("Class AI.ML.MLModels not found");
-
-    jmethodID mid = env->GetStaticMethodID(cls, "learn", "(Ljava/lang/String;Ljava/lang/String;)V");
-    if (!mid) throw std::runtime_error("Method learn not found");
-
-    jstring j_topic = env->NewStringUTF(topic.c_str());
-    jstring j_info = env->NewStringUTF(information.c_str());
-
-    env->CallStaticVoidMethod(cls, mid, j_topic, j_info);
-
-    if (env->ExceptionCheck()) {
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-        env->DeleteLocalRef(j_topic);
-        env->DeleteLocalRef(j_info);
-        throw std::runtime_error("Java exception in ml_learn");
+static void check_java_exception(JNIEnv* env, const char* operation) {
+    if (!env->ExceptionCheck()) {
+        return;
     }
 
-    env->DeleteLocalRef(j_topic);
-    env->DeleteLocalRef(j_info);
+    env->ExceptionClear();
+
+    throw std::runtime_error(
+        std::string("Java exception during ") + operation
+    );
 }
 
-static std::string export_weights(const std::string& model_name) {
-    JNIEnv* env = get_env();
+static void ensure_java_cache() {
+    if (!g_ml_models_class ||
+        !g_predict_method ||
+        !g_learn_method ||
+        !g_export_weights_method) {
 
-    jclass cls = env->FindClass("AI/ML/MLModels");
-    if (!cls) throw std::runtime_error("Class AI.ML.MLModels not found");
-
-    jmethodID mid = env->GetStaticMethodID(cls, "exportWeights", "(Ljava/lang/String;)Ljava/lang/String;");
-    if (!mid) throw std::runtime_error("Method exportWeights not found");
-
-    jstring j_model = env->NewStringUTF(model_name.c_str());
-    jstring j_result = (jstring)env->CallStaticObjectMethod(cls, mid, j_model);
-
-    if (env->ExceptionCheck()) {
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-        env->DeleteLocalRef(j_model);
-        throw std::runtime_error("Java exception in export_weights");
+        throw std::runtime_error(
+            "MLModels JNI cache is not initialized"
+        );
     }
-    if (!j_result) {
-        env->DeleteLocalRef(j_model);
-        throw std::runtime_error("exportWeights returned null");
+}
+
+static std::string ml_predict(
+    const std::string& model_name,
+    const std::string& input
+) {
+    ScopedJNIEnv scoped;
+    JNIEnv* env = scoped.get();
+
+    ensure_java_cache();
+
+    LocalRef<jstring> j_model(
+        env,
+        string_to_java(env, model_name)
+    );
+
+    LocalRef<jstring> j_input(
+        env,
+        string_to_java(env, input)
+    );
+
+    LocalRef<jstring> j_result(
+        env,
+        static_cast<jstring>(
+            env->CallStaticObjectMethod(
+                g_ml_models_class,
+                g_predict_method,
+                j_model.get(),
+                j_input.get()
+            )
+        )
+    );
+
+    check_java_exception(env, "MLModels.predict");
+
+    if (!j_result.get()) {
+        throw std::runtime_error("MLModels.predict returned null");
     }
 
-    const char* utf = env->GetStringUTFChars(j_result, nullptr);
-    std::string result(utf);
-    env->ReleaseStringUTFChars(j_result, utf);
-    env->DeleteLocalRef(j_model);
-    env->DeleteLocalRef(j_result);
-    return result;
+    return java_to_string(env, j_result.get());
+}
+
+static void ml_learn(
+    const std::string& topic,
+    const std::string& information
+) {
+    ScopedJNIEnv scoped;
+    JNIEnv* env = scoped.get();
+
+    ensure_java_cache();
+
+    LocalRef<jstring> j_topic(
+        env,
+        string_to_java(env, topic)
+    );
+
+    LocalRef<jstring> j_information(
+        env,
+        string_to_java(env, information)
+    );
+
+    env->CallStaticVoidMethod(
+        g_ml_models_class,
+        g_learn_method,
+        j_topic.get(),
+        j_information.get()
+    );
+
+    check_java_exception(env, "MLModels.learn");
+}
+
+static std::string export_weights(
+    const std::string& model_name
+) {
+    ScopedJNIEnv scoped;
+    JNIEnv* env = scoped.get();
+
+    ensure_java_cache();
+
+    LocalRef<jstring> j_model(
+        env,
+        string_to_java(env, model_name)
+    );
+
+    LocalRef<jstring> j_result(
+        env,
+        static_cast<jstring>(
+            env->CallStaticObjectMethod(
+                g_ml_models_class,
+                g_export_weights_method,
+                j_model.get()
+            )
+        )
+    );
+
+    check_java_exception(env, "MLModels.exportWeights");
+
+    if (!j_result.get()) {
+        throw std::runtime_error(
+            "MLModels.exportWeights returned null"
+        );
+    }
+
+    return java_to_string(env, j_result.get());
 }
 
 JLCXX_MODULE define_julia_module(jlcxx::Module& mod) {
-    mod.method("init_jvm", &init_jvm);
     mod.method("ml_predict", &ml_predict);
     mod.method("ml_learn", &ml_learn);
     mod.method("export_weights", &export_weights);
 }
 
-static bool g_julia_initialized = false;
+static void check_julia_exception(const char* operation) {
+    if (jl_exception_occurred()) {
+        throw std::runtime_error(
+            std::string("Julia exception during ") + operation
+        );
+    }
+}
 
-extern "C" JNIEXPORT jstring JNICALL
-Java_AI_Core_UniversalAIApp_mlPredict(JNIEnv* env, jclass clazz, jstring model_name, jstring input) {
-    (void)clazz;
-    if (!model_name || !input) {
-        jclass ie = env->FindClass("java/lang/IllegalArgumentException");
-        if (ie) env->ThrowNew(ie, "model_name or input is null");
-        return nullptr;
+static void initialize_julia() {
+    std::lock_guard<std::mutex> lock(g_julia_mutex);
+
+    if (g_julia_initialized) {
+        return;
     }
 
-    const char* c_model = env->GetStringUTFChars(model_name, nullptr);
-    const char* c_input = env->GetStringUTFChars(input, nullptr);
+    jl_init();
 
-    std::string result;
-    try {
-        result = ml_predict(c_model, c_input);
-    } catch (const std::exception& e) {
-        env->ReleaseStringUTFChars(model_name, c_model);
-        env->ReleaseStringUTFChars(input, c_input);
-        jclass re = env->FindClass("java/lang/RuntimeException");
-        if (re) env->ThrowNew(re, e.what());
-        return nullptr;
+    if (jl_exception_occurred()) {
+        throw std::runtime_error("Julia runtime initialization failed");
     }
 
-    env->ReleaseStringUTFChars(model_name, c_model);
-    env->ReleaseStringUTFChars(input, c_input);
+    jl_eval_string("using Pkg; Pkg.activate(\".\")");
+    check_julia_exception("Pkg.activate");
 
-    return env->NewStringUTF(result.c_str());
+    jl_eval_string("using FiveD");
+    check_julia_exception("using FiveD");
+
+    jl_eval_string("FiveD.autoDiscoverAndInitialize()");
+    check_julia_exception("FiveD.autoDiscoverAndInitialize");
+
+    g_julia_initialized = true;
+}
+
+static void throw_java_exception(
+    JNIEnv* env,
+    const char* class_name,
+    const char* message
+) {
+    if (env->ExceptionCheck()) {
+        return;
+    }
+
+    LocalRef<jclass> exception_class(
+        env,
+        env->FindClass(class_name)
+    );
+
+    if (exception_class.get()) {
+        env->ThrowNew(exception_class.get(), message);
+    }
+}
+
+// ------------------------------------------------------------
+// JNI_OnLoad: ART provides the existing JavaVM
+// ------------------------------------------------------------
+
+extern "C" JNIEXPORT jint JNICALL
+JNI_OnLoad(JavaVM* vm, void*) {
+    g_jvm = vm;
+
+    JNIEnv* env = nullptr;
+
+    if (vm->GetEnv(
+            reinterpret_cast<void**>(&env),
+            JNI_VERSION_1_6
+        ) != JNI_OK) {
+        g_jvm = nullptr;
+        return JNI_ERR;
+    }
+
+    jclass local_class = env->FindClass("AI/ML/MLModels");
+
+    if (!local_class || env->ExceptionCheck()) {
+        env->ExceptionClear();
+        g_jvm = nullptr;
+        return JNI_ERR;
+    }
+
+    g_ml_models_class = static_cast<jclass>(
+        env->NewGlobalRef(local_class)
+    );
+
+    env->DeleteLocalRef(local_class);
+
+    if (!g_ml_models_class) {
+        g_jvm = nullptr;
+        return JNI_ERR;
+    }
+
+    g_predict_method = env->GetStaticMethodID(
+        g_ml_models_class,
+        "predict",
+        "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    );
+
+    g_learn_method = env->GetStaticMethodID(
+        g_ml_models_class,
+        "learn",
+        "(Ljava/lang/String;Ljava/lang/String;)V"
+    );
+
+    g_export_weights_method = env->GetStaticMethodID(
+        g_ml_models_class,
+        "exportWeights",
+        "(Ljava/lang/String;)Ljava/lang/String;"
+    );
+
+    if (env->ExceptionCheck() ||
+        !g_predict_method ||
+        !g_learn_method ||
+        !g_export_weights_method) {
+
+        env->ExceptionClear();
+        env->DeleteGlobalRef(g_ml_models_class);
+
+        g_ml_models_class = nullptr;
+        g_jvm = nullptr;
+
+        return JNI_ERR;
+    }
+
+    return JNI_VERSION_1_6;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_AI_Core_UniversalAIApp_autoDiscoverAndInitialize(JNIEnv* env, jclass clazz) {
-    (void)env;
+JNI_OnUnload(JavaVM* vm, void*) {
+    JNIEnv* env = nullptr;
+
+    if (vm->GetEnv(
+            reinterpret_cast<void**>(&env),
+            JNI_VERSION_1_6
+        ) == JNI_OK) {
+
+        if (g_ml_models_class) {
+            env->DeleteGlobalRef(g_ml_models_class);
+        }
+    }
+
+    g_ml_models_class = nullptr;
+    g_predict_method = nullptr;
+    g_learn_method = nullptr;
+    g_export_weights_method = nullptr;
+    g_jvm = nullptr;
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_AI_Core_UniversalAIApp_mlPredict(
+    JNIEnv* env,
+    jclass clazz,
+    jstring model_name,
+    jstring input
+) {
     (void)clazz;
+
+    if (!model_name || !input) {
+        throw_java_exception(
+            env,
+            "java/lang/IllegalArgumentException",
+            "model_name or input is null"
+        );
+
+        return nullptr;
+    }
+
     try {
-        if (!g_julia_initialized) {
-            jl_init();
-            g_julia_initialized = true;
-        }
+        const std::string model = java_to_string(env, model_name);
+        const std::string text = java_to_string(env, input);
 
-        jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/NeuralModels.jl\")");
-        if (jl_exception_occurred()) {
-            jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
-            throw std::runtime_error("Julia include NeuralModels failed");
-        }
-        jl_eval_string("include(\"C:/Project/Parsing/server/app/AI/app/src/main/kotlin/AI/FiveD/Visualization/FiveDimensionalSystem.jl\")");
-        if (jl_exception_occurred()) {
-            jl_call2(jl_get_function(jl_base_module, "showerror"), (jl_value_t*)jl_stderr_obj(), jl_exception_occurred());
-            throw std::runtime_error("Julia include failed");
-        }
-        jl_eval_string("using .FiveDimensionalSystem");
-        if (jl_exception_occurred()) {
-            throw std::runtime_error("Julia using failed");
-        }
+        const std::string result = ml_predict(model, text);
 
-        jlcxx::JuliaFunction func("autoDiscoverAndInitialize");
-        func();
+        return string_to_java(env, result);
+
     } catch (const std::exception& e) {
-        jclass re = env->FindClass("java/lang/RuntimeException");
-        if (re) env->ThrowNew(re, e.what());
+        throw_java_exception(
+            env,
+            "java/lang/RuntimeException",
+            e.what()
+        );
+
+        return nullptr;
+    }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_AI_Core_UniversalAIApp_autoDiscoverAndInitialize(
+    JNIEnv* env,
+    jclass clazz
+) {
+    (void)clazz;
+
+    try {
+        initialize_julia();
+
+    } catch (const std::exception& e) {
+        throw_java_exception(
+            env,
+            "java/lang/RuntimeException",
+            e.what()
+        );
     }
 }
